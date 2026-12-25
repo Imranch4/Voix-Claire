@@ -21,6 +21,10 @@ Deux limites à garder en tête :
 - Ce sont des **usagers de services publics**, pas des salariés qui jugent leur informatique. Ces données servent d'équivalent public d'une enquête de satisfaction IT.
 - Les personnes qui publient un avis **ne représentent pas tous les usagers**. Les résultats se lisent donc « X % des commentaires publiés », jamais « X % des usagers ».
 
+## Documentation
+
+- [Étape 1 : le besoin](docs/01_besoin.md)
+
 ## Lien avec Flux Clair
 
 Voix Claire est le deuxième volet de [Flux Clair](https://github.com/Imranch4/Flux-Clair) : Flux Clair mesure le processus, Voix Claire mesure le ressenti. Seule la méthode est commune : les données ne viennent ni des mêmes services ni des mêmes personnes.
