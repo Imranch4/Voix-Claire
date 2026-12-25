@@ -43,3 +43,6 @@ pgdata/
 Thumbs.db
 desktop.ini
 .DS_Store
+
+# ---------- Outils ----------
+outils/.creation_en_cours
