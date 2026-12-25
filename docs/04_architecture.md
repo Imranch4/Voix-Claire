@@ -43,7 +43,7 @@ Groq) et Langfuse. Ils ne reçoivent que des **textes masqués**.
 |---|---|---|
 | `brut` | le périmètre, tel que publié | **non** |
 | `propre` | textes masqués, sans pseudonyme | oui |
-| `analyse` | irritants, vecteurs, volumes par semaine, alertes | oui |
+| `analyses` | irritants, vecteurs, volumes par semaine, alertes | oui |
 | `enquete` | enquêtes, preuves, fiches A3 | non : c'est le programme qui y écrit |
 
 ## 4. L'agent
@@ -59,7 +59,7 @@ flowchart LR
     X --> A3
 ```
 
-**Il a le droit de :** lire `propre` et `analyse`, chercher des commentaires proches,
+**Il a le droit de :** lire `propre` et `analyses`, chercher des commentaires proches,
 proposer une cause probable et une action.
 
 **Il n'a pas le droit de :** modifier ou supprimer une donnée, lire `brut`, aller sur

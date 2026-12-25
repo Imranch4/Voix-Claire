@@ -1,0 +1,25 @@
+{
+  "commentaires": 84972,
+  "reponses": 77120,
+  "commentaires_avec_un_masque": 3052,
+  "commentaires_par_masque": {
+    "[NOM]": 1499,
+    "[EMAIL]": 513,
+    "[TELEPHONE]": 703,
+    "[NUMERO]": 374,
+    "[ADRESSE]": 71,
+    "[DATE]": 43,
+    "[PLAQUE]": 7,
+    "[IBAN]": 0
+  },
+  "reponses_par_masque": {
+    "[NOM]": 32764,
+    "[EMAIL]": 4457,
+    "[TELEPHONE]": 9667,
+    "[NUMERO]": 1184,
+    "[ADRESSE]": 608,
+    "[DATE]": 0,
+    "[PLAQUE]": 17,
+    "[IBAN]": 1
+  }
+}

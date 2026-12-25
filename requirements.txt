@@ -1,1 +1,5 @@
 duckdb==2.0.1
+pgvector==0.5.1
+psycopg[binary]==3.3.11
+pytest==9.2.0
+python-dotenv==1.2.4
