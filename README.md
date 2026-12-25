@@ -14,7 +14,9 @@ L'agent propose une cause **probable**. Seul le terrain (Gemba) peut la confirme
 
 ## Données
 
-« Liste des expériences partagées par les usagers », du programme Services Publics+, sur data.gouv.fr. La licence, les colonnes et les dates seront décrites ici après leur vérification (étape 2).
+Source : [Liste des expériences partagées par les usagers](https://www.data.gouv.fr/datasets/liste-des-experiences-partagees-par-les-usagers), programme Services Publics+, Direction interministérielle de la transformation publique (DITP), version du 25 décembre 2026, [Licence Ouverte 2.0](https://www.etalab.gouv.fr/licence-ouverte-open-licence).
+
+Le fichier contient 176 449 commentaires publiés de mars 2019 à décembre 2026. Il n'est pas copié dans ce dépôt : un script le télécharge.
 
 Deux limites à garder en tête :
 
@@ -24,6 +26,7 @@ Deux limites à garder en tête :
 ## Documentation
 
 - [Étape 1 : le besoin](docs/01_besoin.md)
+- [Étape 2 : la faisabilité](docs/02_faisabilite.md)
 
 ## Lien avec Flux Clair
 
