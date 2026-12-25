@@ -29,6 +29,7 @@ Deux limites à garder en tête :
 - [Étape 2 : la faisabilité](docs/02_faisabilite.md)
 - [Étape 3 : le cahier des charges et les 10 irritants](docs/03_cahier_des_charges.md)
 - [Étape 4 : l'architecture et le choix du modèle d'IA](docs/04_architecture.md)
+- [Étape 5 : l'organisation](docs/05_organisation.md)
 
 ## Lien avec Flux Clair
 
