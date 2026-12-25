@@ -27,6 +27,7 @@ Deux limites à garder en tête :
 
 - [Étape 1 : le besoin](docs/01_besoin.md)
 - [Étape 2 : la faisabilité](docs/02_faisabilite.md)
+- [Étape 3 : le cahier des charges et les 10 irritants](docs/03_cahier_des_charges.md)
 
 ## Lien avec Flux Clair
 
