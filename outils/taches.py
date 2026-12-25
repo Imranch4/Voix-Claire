@@ -41,7 +41,7 @@ TACHES = [
 
     # --- 6. Données (F1) ---
     (6, "Lancer PostgreSQL avec pgvector dans Docker",
-     "Une commande pour démarrer, mot de passe lu dans .env, port 5433, joignable seulement depuis le PC. (F1)", False),
+     "Une commande pour démarrer, mot de passe lu dans .env, port 5434, joignable seulement depuis le PC. (F1)", False),
     (6, "Charger le périmètre dans le schéma brut",
      "84 972 commentaires attendus. (F1)", False),
     (6, "Masquer les données personnelles",
@@ -49,7 +49,7 @@ TACHES = [
     (6, "Remplir le schéma propre",
      "Textes masqués, dates typées, services et canaux. (F1)", False),
     (6, "Créer le compte en lecture seule de l'agent",
-     "Lit propre et analyse, jamais brut. Test : une écriture doit être refusée. (F1, F4)", False),
+     "Lit propre et analyses, jamais brut. Test : une écriture doit être refusée. (F1, F4)", False),
     (6, "Écrire les tests et les lancer sur GitHub Actions",
      "Tests du masquage sur des exemples inventés, et tests de la base. (F1)", False),
 
