@@ -1,0 +1,115 @@
+{
+  "empreinte_sha1": "b74800331d547e636a8028f632cb64c3b5090d82",
+  "lignes": 176449,
+  "colonnes": 70,
+  "lignes_mal_formees": 0,
+  "identifiants_en_double": 0,
+  "textes_en_double": 11,
+  "ecrit_du": "2019-03-22",
+  "ecrit_au": "2026-12-24",
+  "ressenti": {
+    "Négatif": 122922,
+    "Positif": 41256,
+    "Neutre": 12271
+  },
+  "par_annee": {
+    "2019": 693,
+    "2020": 973,
+    "2021": 8508,
+    "2022": 16630,
+    "2023": 25894,
+    "2024": 38763,
+    "2025": 45520,
+    "2026": 39468
+  },
+  "longueur_description_min_mediane_max": [
+    5,
+    411.0,
+    7875
+  ],
+  "delai_publication_jours_mediane_p90_p99": [
+    1.0,
+    8.0,
+    67.0
+  ],
+  "canal_numerique": 138543,
+  "numerique": 37859,
+  "numerique_negatif": 31971,
+  "canal_negatif_sans_mot": 67845,
+  "numerique_negatif_par_annee": {
+    "2019": 48,
+    "2020": 142,
+    "2021": 965,
+    "2022": 3395,
+    "2023": 4990,
+    "2024": 7488,
+    "2025": 7729,
+    "2026": 7214
+  },
+  "numerique_negatif_par_sujet": {
+    "connexion": 14584,
+    "compte": 6335,
+    "formulaire": 4710,
+    "bug": 12268,
+    "site indisponible": 3385
+  },
+  "numerique_negatif_par_semaine_2023_2026_min_mediane_max": [
+    50,
+    133.0,
+    238
+  ],
+  "services_avec_100_commentaires_ou_plus": 49,
+  "principaux_services": {
+    "France Titres - ANTS": 4176,
+    "INPI - Institut National de la Propriété Industrielle": 1881,
+    "Service-public.gouv.fr": 1819,
+    "Franceconnect": 1693,
+    "Impots.gouv.fr": 1562,
+    "CAF": 1539,
+    "Carsat": 1247,
+    "Réseau consulaire": 1104
+  },
+  "pics_service_semaine": 117,
+  "origine_des_avis": {
+    "(vide)": {
+      "commentaires": 93752,
+      "du": "2019-03-22",
+      "au": "2026-12-24"
+    },
+    "DINUM_v2": {
+      "commentaires": 32056,
+      "du": "2024-09-30",
+      "au": "2026-12-24"
+    },
+    "DILA-usager": {
+      "commentaires": 17535,
+      "du": "2022-02-09",
+      "au": "2026-12-24"
+    },
+    "DINUM": {
+      "commentaires": 10967,
+      "du": "2021-12-30",
+      "au": "2024-07-11"
+    },
+    "SPP_JDMA": {
+      "commentaires": 5196,
+      "du": "2026-04-13",
+      "au": "2026-12-24"
+    },
+    "CNAM-campagne": {
+      "commentaires": 4392,
+      "du": "2022-11-08",
+      "au": "2026-10-21"
+    }
+  },
+  "motifs_personnels_commentaires": {
+    "e-mail": 901,
+    "téléphone": 1052,
+    "suite de 7 chiffres ou plus": 757
+  },
+  "motifs_personnels_reponses": {
+    "e-mail": 7121,
+    "téléphone": 5887,
+    "suite de 7 chiffres ou plus": 1713
+  }
+}
