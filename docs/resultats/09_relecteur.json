@@ -1,0 +1,42 @@
+{
+ "modele": "openai/gpt-oss-20b",
+ "justes": 6,
+ "cas": [
+  {
+   "cas": "constat précis",
+   "attendu": true,
+   "obtenu": true,
+   "raison": "preuve confirme la réponse et apporte une information supplémentaire"
+  },
+  {
+   "cas": "étape précise",
+   "attendu": true,
+   "obtenu": true,
+   "raison": "La preuve confirme que la page reste blanche au moment de payer, et la réponse fournit cette information supplémentaire."
+  },
+  {
+   "cas": "SQL qui montre",
+   "attendu": true,
+   "obtenu": true,
+   "raison": "preuve confirme la concentration des commentaires"
+  },
+  {
+   "cas": "cause devinée",
+   "attendu": false,
+   "obtenu": false,
+   "raison": "La preuve ne mentionne pas le décalage d’horloge."
+  },
+  {
+   "cas": "total sans rapport",
+   "attendu": false,
+   "obtenu": false,
+   "raison": "La preuve ne montre pas que la banque ne répond pas"
+  },
+  {
+   "cas": "extraits hors sujet",
+   "attendu": false,
+   "obtenu": false,
+   "raison": "Les extraits ne confirment pas l'expiration du code"
+  }
+ ]
+}

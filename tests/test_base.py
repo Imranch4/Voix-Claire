@@ -1,8 +1,11 @@
 """La base construite : bon contenu, textes masqués, agent en lecture seule."""
+from datetime import date
+
 import psycopg
 import pytest
 
 from config import connexion
+from telecharger_donnees import RACINE
 
 
 @pytest.fixture(scope="module")
@@ -102,3 +105,34 @@ def test_les_volumes_par_semaine_ne_perdent_rien(base):
 
 def test_l_agent_lit_les_alertes(agent):
     assert un(agent, "select count(*) from analyses.alerte") > 0
+
+
+FIN = date(2024, 1, 28)
+
+
+def test_le_sql_de_l_agent_ne_voit_pas_la_suite(agent):
+    from outils_agent import lancer_sql
+    assert lancer_sql(agent, "select max(publie_le) as m from commentaire", FIN)[0]["m"] <= "2024-01-28"
+    assert len(lancer_sql(agent, "select id, count(*) n from commentaire group by id order by id", FIN)) == 20
+    assert lancer_sql(agent, "select count(*) n from commentaire where texte like '%mise à jour%' and titre <> 'set; drop'", FIN)[0]["n"] > 0
+
+
+@pytest.mark.parametrize("requete", [
+    "delete from propre.commentaire", "select * from propre.commentaire", "select 1; select 2", "select * from brut.commentaire",
+    "select * from commentaire) r; drop table x; --", "select pg_sleep(20)", "select set_config('a.b', 'c', false)", "with x as (select 1) select * from x",
+    "select count(colonne_inconnue) from commentaire", "", "select texte from commentaire", "select max(texte) from commentaire", "select query_to_xml('select * from propre.reponse', true, true, '')",
+    "select \"pg_sleep\"(20)", "select current_setting('port')", "select * from \"propre\".commentaire",
+])
+def test_le_sql_dangereux_est_refuse(agent, requete):
+    from outils_agent import RequeteRefusee, lancer_sql
+    with pytest.raises(RequeteRefusee):
+        lancer_sql(agent, requete, FIN)
+
+
+def test_l_agent_ne_touche_pas_aux_enquetes(agent, base):
+    base.execute((RACINE / "sql" / "04_enquetes.sql").read_text(encoding="utf-8"))
+    base.commit()
+    for requete in ("select * from enquete.enquete", "update enquete.enquete set decision = 'validée', decide_par = 'agent'"):
+        with pytest.raises((psycopg.errors.InsufficientPrivilege, psycopg.errors.ReadOnlySqlTransaction)):
+            agent.execute(requete)
+        agent.rollback()

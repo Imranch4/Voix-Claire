@@ -37,6 +37,7 @@ Les 200 étiquettes qui servent à comparer les méthodes viennent d'un **outil 
 - [Étape 6 : les données et le masquage](docs/06_donnees.md)
 - [Étape 7 : le classement](docs/07_classement.md)
 - [Étape 8 : l'alerte](docs/08_alerte.md)
+- [Étape 9 : l'agent enquêteur](docs/09_agent.md)
 
 ## Lien avec Flux Clair
 

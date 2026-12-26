@@ -18,7 +18,8 @@ class QuotaEpuise(RuntimeError):
     """Le quota du jour est fini : il faut reprendre plus tard."""
 
 
-def demander_json(consigne: str, message: str, fournisseur: str | None = None, jetons_max: int = 2500) -> tuple[dict, dict]:
+def demander_json(consigne: str, message: str, fournisseur: str | None = None, jetons_max: int = 2500,
+                  modele: str | None = None) -> tuple[dict, dict]:
     """Renvoie la réponse (JSON) et sa mesure : jetons et secondes."""
     fournisseur = fournisseur or os.environ.get("LLM_FOURNISSEUR", "groq")
     messages = [{"role": "system", "content": consigne}, {"role": "user", "content": message}]
@@ -37,12 +38,12 @@ def demander_json(consigne: str, message: str, fournisseur: str | None = None, j
     for essai in range(6):
         r = httpx.post("https://api.groq.com/openai/v1/chat/completions", timeout=120,
                        headers={"Authorization": f"Bearer {os.environ['GROQ_API_KEY'].strip()}"},
-                       json={"model": os.environ.get("GROQ_MODELE", "openai/gpt-oss-120b"), "messages": messages,
+                       json={"model": modele or os.environ.get("GROQ_MODELE", "openai/gpt-oss-120b"), "messages": messages,
                              "temperature": 0, "max_completion_tokens": jetons_max, "reasoning_effort": "low",
                              "response_format": {"type": "json_object"}})
         if r.status_code == 429:
             attente = float(r.headers.get("retry-after", 30))
-            if attente > 120:
+            if attente > float(os.environ.get("ATTENTE_MAX", 120)):   # secondes ; à augmenter pour laisser tourner la nuit
                 raise QuotaEpuise(f"Quota Groq fini, réessayer dans {attente / 60:.0f} min")
             time.sleep(attente + 1)
             continue

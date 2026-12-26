@@ -1,0 +1,25 @@
+{
+ "enquetes": 2,
+ "modeles": {
+  "groq openai/gpt-oss-120b": 2
+ },
+ "fins": {
+  "arrêt : preuve manquante": 2
+ },
+ "fiches_a3": 2,
+ "appels_en_moyenne": 6.5,
+ "jetons_en_moyenne": 14269.5,
+ "secondes_en_moyenne": 4555.6,
+ "citations_proposees": 16,
+ "citations_proposees_exactes": 14,
+ "refus_du_relecteur": 2,
+ "preuves_refusees": 2,
+ "pourquoi_prouves": 4,
+ "pourquoi_avec_moins_de_3_citations": 0,
+ "citations": 6,
+ "citations_retrouvees": 6,
+ "nombres": 7,
+ "nombres_sans_source": 0,
+ "requetes": 2,
+ "requetes_identiques": 2
+}
