@@ -1,0 +1,20 @@
+{
+ "essais": 300,
+ "resultats": [
+  {
+   "derive": "aucune",
+   "faux_effets_hasard_seul": 0.067,
+   "faux_effets_regle": 0.043
+  },
+  {
+   "derive": "moyenne",
+   "faux_effets_hasard_seul": 0.127,
+   "faux_effets_regle": 0.063
+  },
+  {
+   "derive": "forte",
+   "faux_effets_hasard_seul": 0.233,
+   "faux_effets_regle": 0.117
+  }
+ ]
+}
