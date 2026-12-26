@@ -27,6 +27,11 @@ def identifiant(*morceaux: str) -> str:
 T, E, D, J, B = "string", "int64", "double", "dateTime", "boolean"
 ENTIER, UN, DEUX, POURCENT = "#,0", "#,0.0", "0.00", "0.0 %;-0.0 %;0.0 %"
 
+def un_cas(dax: str, sinon: str = "BLANK ()") -> str:
+    """Sans service choisi, la première version affichait « -100 % » : une mesure d'impact exige un seul cas."""
+    return f"IF ( HASONEVALUE ( Impact[cas] ), CALCULATE ( {dax}, KEEPFILTERS ( Impact[ordre] = 0 ) ), {sinon} )"
+
+
 # table Power BI : (table SQL, {colonne: type}, [(mesure, DAX, format, explication)])
 TABLES = {
     "Dates": ("jour", {"jour": J, "annee": E, "mois_numero": E, "mois": T, "debut_mois": J, "semaine": J}, []),
@@ -41,7 +46,7 @@ TABLES = {
         ("Commentaires écrits", "CALCULATE ( [Commentaires publiés], USERELATIONSHIP ( Commentaires[ecrit_le], Dates[jour] ) )", ENTIER,
          "Le même compte, à la date d'écriture : c'est elle qui sert à mesurer un impact."),
     ]),
-    "Alertes": ("alerte", {"alerte_id": E, "service": T, "irritant": T, "semaine": J, "nombre": E, "habituel": D, "nouveau_bouton": B, "verdict": T}, [
+    "Alertes": ("alerte", {"alerte_id": E, "service": T, "irritant": T, "semaine": J, "nombre": E, "habituel": D, "nouveau_bouton": T, "verdict": T}, [
         ("Alertes levées", "COUNTROWS ( Alertes )", ENTIER, "Au moins 10 commentaires dans la semaine, et 2 fois la moyenne des 8 semaines d'avant."),
         ("Fausses alertes", 'CALCULATE ( [Alertes levées], KEEPFILTERS ( Alertes[verdict] = "fausse alerte" ) )', ENTIER, "Aucun pic dans les 8 semaines."),
         ("Part de fausses alertes", 'DIVIDE ( [Fausses alertes], CALCULATE ( [Alertes levées], KEEPFILTERS ( Alertes[verdict] <> "trop récent" ) ) )', POURCENT,
@@ -63,11 +68,10 @@ TABLES = {
     "Pourquoi": ("pourquoi", {"enquete_id": E, "rang": E, "pourquoi": T, "reponse": T, "type_preuve": T, "preuve": T}, []),
     "Impact": ("impact", {"cas": T, "date_changement": J, "calcul": T, "ordre": E, "avant": E, "apres": E, "temoins_avant": E, "temoins_apres": E,
                           "effet": D, "bas": D, "haut": D, "verdict": T}, [
-        ("Effet estimé", "CALCULATE ( SELECTEDVALUE ( Impact[effet] ), KEEPFILTERS ( Impact[ordre] = 0 ) )", DEUX, "1 = aucun effet. Règle écrite avant le calcul."),
-        ("Fourchette de l'effet", 'CALCULATE ( "de × " & FORMAT ( SELECTEDVALUE ( Impact[bas] ), "0.00" ) & " à × " & FORMAT ( SELECTEDVALUE ( Impact[haut] ), "0.00" ), '
-         'KEEPFILTERS ( Impact[ordre] = 0 ) )', None, "Si elle contient 1, on ne peut pas conclure."),
-        ("Verdict de la mesure", "CALCULATE ( SELECTEDVALUE ( Impact[verdict] ), KEEPFILTERS ( Impact[ordre] = 0 ) )", None, "Résultat officiel."),
-        ("Variation avant / après sans témoin", "CALCULATE ( DIVIDE ( SELECTEDVALUE ( Impact[apres] ), SELECTEDVALUE ( Impact[avant] ) ) - 1, KEEPFILTERS ( Impact[ordre] = 0 ) )",
+        ("Effet estimé", un_cas("SELECTEDVALUE ( Impact[effet] )"), DEUX, "1 = aucun effet. Règle écrite avant le calcul."),
+        ("Fourchette de l'effet", un_cas('"de × " & FORMAT ( SELECTEDVALUE ( Impact[bas] ), "0.00" ) & " à × " & FORMAT ( SELECTEDVALUE ( Impact[haut] ), "0.00" )'), None, "Si elle contient 1, on ne peut pas conclure."),
+        ("Verdict de la mesure", un_cas("SELECTEDVALUE ( Impact[verdict] )", '"choisis un service"'), None, "Résultat officiel."),
+        ("Variation avant / après sans témoin", un_cas("DIVIDE ( SELECTEDVALUE ( Impact[apres] ), SELECTEDVALUE ( Impact[avant] ) ) - 1"),
          "+0 %;-0 %;0 %", "Le chiffre trompeur : il oublie les saisons."),
     ]),
 }
@@ -175,8 +179,17 @@ def carte(table: str, mesure: str) -> dict:
 def liste(table: str, nom: str, entete: str, unique: bool = False, deroulante: bool = False) -> dict:
     objets = {"data": [{"properties": {"mode": txt("Dropdown" if deroulante else "Basic")}}], "header": [{"properties": {"text": txt(entete)}}]}
     if unique:
-        objets["selection"] = [{"properties": {"singleSelect": lit("true")}}]
+        objets["selection"] = [{"properties": {"singleSelect": lit("true"), "strictSingleSelect": lit("true")}}]
+        objets["items"] = [{"properties": {"textSize": lit("12D")}}]
     return visuel("slicer", {"Values": [col(table, nom)]}, objets=objets)
+
+
+def tableau(colonnes: list[tuple[dict, int]], titre: str, tri: tuple | None = None, taille: int = 12) -> dict:
+    """Chaque colonne a sa largeur : les textes longs passent à la ligne au lieu d'être coupés."""
+    police = lambda: {"fontSize": lit(f"{taille}D"), "wordWrap": lit("true")}
+    return visuel("tableEx", {"Values": [c for c, _ in colonnes]}, titre, tri, {
+        "values": [{"properties": police()}], "columnHeaders": [{"properties": police() | {"autoSizeColumnWidth": lit("false")}}],
+        "columnWidth": [{"properties": {"value": lit(f"{largeur}D")}, "selector": {"metadata": c["queryRef"]}} for c, largeur in colonnes]})
 
 
 def note(t: str, taille: int = 12, gras: bool = False) -> dict:
@@ -199,7 +212,7 @@ def page_irritants() -> list:
     numerique = [filtre("Irritants", "irritant", ["'hors_numerique'"], sauf=True)]
     return [
         (20, 10, 1440, 60, note("Irritants et alertes : de quoi parlent les commentaires, et qu'est-ce qui monte ?", 24, True)),
-        (1480, 0, 190, 200, liste("Dates", "annee", "Année")),
+        (1480, 0, 190, 200, liste("Dates", "annee", "Année"), [filtre("Dates", "annee", ["2023L", "2024L", "2025L", "2026L"])]),
         (1680, 0, 220, 200, liste("Services", "service", "Service", deroulante=True)),
         *((20 + i * 288, 80, 276, 115, carte(t, m)) for i, (t, m) in enumerate([
             ("Commentaires", "Commentaires publiés"), ("Commentaires", "Commentaires numériques"), ("Alertes", "Alertes levées"),
@@ -210,10 +223,10 @@ def page_irritants() -> list:
                                                    "Series": [col("Irritants", "libelle", "Irritant")]},
                                      "Commentaires publiés par semaine : les 5 irritants suivis par l'alerte", (col("Dates", "semaine"), "Ascending")),
          [filtre("Irritants", "suivi_par_l_alerte", ["true"])]),
-        (20, 625, 1880, 355, visuel("tableEx", {"Values": [
-            col("Alertes", "alerte_id", "N°"), col("Alertes", "semaine", "Semaine du"), col("Alertes", "service", "Service"), col("Irritants", "libelle", "Irritant"),
-            col("Alertes", "nombre", "Commentaires"), col("Alertes", "habituel", "Moyenne des 8 semaines d'avant"),
-            col("Alertes", "nouveau_bouton", "Nouveau bouton d'avis ?"), col("Alertes", "verdict", "Vu après coup")]},
+        (20, 625, 1880, 355, tableau([
+            (col("Alertes", "alerte_id", "N°"), 60), (col("Alertes", "semaine", "Semaine du"), 130), (col("Alertes", "service", "Service"), 480),
+            (col("Irritants", "libelle", "Irritant"), 330), (col("Alertes", "nombre", "Commentaires"), 140), (col("Alertes", "habituel", "Moyenne d'avant"), 170),
+            (col("Alertes", "nouveau_bouton", "Nouveau bouton d'avis ?"), 230), (col("Alertes", "verdict", "Vu après coup"), 200)],
                                     "Les alertes, de la plus récente à la plus ancienne", (col("Alertes", "semaine"), "Descending"))),
         (20, 990, 1880, 85, note("L'alerte détecte la hausse la semaine même, elle ne l'annonce pas à l'avance. Cibles manquées : 14 jours d'avance, et 33,3 % de fausses alertes au plus.\n"
                                  "Irritants attribués par un modèle qui se trompe parfois : lire les ordres de grandeur. « Suivi », « appareil » et « ergonomie » sont fragiles. " + NOTE)),
@@ -225,11 +238,11 @@ def page_enquete() -> list:
         (20, 10, 1880, 60, note("Enquête : les pourquoi de l'agent, avec leurs preuves", 24, True)),
         (20, 80, 520, 660, liste("Enquêtes", "libelle", "Choisis une enquête", unique=True)),
         *((560 + i * 338, 80, 326, 115, carte("Enquêtes", m)) for i, m in enumerate(["Pourquoi prouvés", "Appels par enquête", "Jetons par enquête", "Enquêtes menées au total"])),
-        (560, 210, 1340, 530, visuel("tableEx", {"Values": [col("Pourquoi", "rang", "N°"), col("Pourquoi", "pourquoi", "Pourquoi ?"), col("Pourquoi", "reponse", "Réponse"),
-                                                            col("Pourquoi", "type_preuve", "Type de preuve"), col("Pourquoi", "preuve", "Preuve")]},
+        (560, 210, 1340, 530, tableau([(col("Pourquoi", "rang", "N°"), 40), (col("Pourquoi", "pourquoi", "Pourquoi ?"), 260), (col("Pourquoi", "reponse", "Réponse"), 370),
+                                              (col("Pourquoi", "type_preuve", "Type de preuve"), 130), (col("Pourquoi", "preuve", "Preuve"), 480)],
                                      "Chaque réponse a une preuve vérifiée par le programme", (col("Pourquoi", "rang"), "Ascending"))),
-        (20, 755, 930, 225, visuel("tableEx", {"Values": [col("Enquêtes", "conclusion", "Conclusion, écrite par le programme"), col("Enquêtes", "fin", "Fin de l'enquête")]}, "Ce que l'enquête montre")),
-        (970, 755, 930, 225, visuel("tableEx", {"Values": [col("Enquêtes", "ce_qui_manque", "À vérifier"), col("Enquêtes", "etat_fiche", "État de la fiche")]}, "Ce qui manque")),
+        (20, 755, 930, 225, tableau([(col("Enquêtes", "conclusion", "Conclusion, écrite par le programme"), 640), (col("Enquêtes", "fin", "Fin de l'enquête"), 230)], "Ce que l'enquête montre")),
+        (970, 755, 930, 225, tableau([(col("Enquêtes", "ce_qui_manque", "À vérifier"), 720), (col("Enquêtes", "etat_fiche", "État de la fiche"), 150)], "Ce qui manque")),
         (20, 990, 1880, 85, note("Cause probable, à confirmer sur le terrain (Gemba). Une citation vraie peut être mal choisie : une personne juge les preuves.\n"
                                  "Les commentaires sont masqués. L'agent ne peut que lire. " + NOTE)),
     ]
@@ -254,10 +267,10 @@ def page_impact() -> list:
             "• À la CAF, il annoncerait une baisse de 42 %.\n"
             "• Mais chaque été, des bailleurs n'arrivent pas à déclarer leurs loyers. Ce pic est dans « avant », pas dans « après ».\n\n"
             "La règle de calcul a été écrite avant de voir le résultat.", 14)),
-        (20, 705, 1880, 275, visuel("tableEx", {"Values": [
-            col("Impact", "cas", "Service"), col("Impact", "calcul", "Calcul"), col("Impact", "avant", "Avant"), col("Impact", "apres", "Après"),
-            col("Impact", "temoins_avant", "Témoins avant"), col("Impact", "temoins_apres", "Témoins après"), col("Impact", "effet", "Effet (×)"),
-            col("Impact", "bas", "Bas (×)"), col("Impact", "haut", "Haut (×)"), col("Impact", "verdict", "Verdict")]},
+        (20, 705, 1880, 275, tableau([
+            (col("Impact", "cas", "Service"), 180), (col("Impact", "calcul", "Calcul"), 480), (col("Impact", "avant", "Avant"), 90), (col("Impact", "apres", "Après"), 90),
+            (col("Impact", "temoins_avant", "Témoins avant"), 150), (col("Impact", "temoins_apres", "Témoins après"), 150), (col("Impact", "effet", "Effet (×)"), 110),
+            (col("Impact", "bas", "Bas (×)"), 100), (col("Impact", "haut", "Haut (×)"), 100), (col("Impact", "verdict", "Verdict"), 270)],
                                     "Le résultat officiel et ses variantes")),
         (20, 990, 1880, 85, note("26 semaines avant et après (13 pour une variante), comparées à des services dont la connexion n'a pas changé. Le but du code est la sécurité, pas de réduire les plaintes.\n" + NOTE)),
     ]

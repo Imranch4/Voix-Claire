@@ -17,7 +17,8 @@ FROM propre.commentaire c JOIN analyses.classement k ON k.commentaire_id = c.id;
 CREATE TABLE rapport.service AS SELECT DISTINCT service FROM rapport.commentaire;
 
 CREATE TABLE rapport.alerte AS
-SELECT id AS alerte_id, service, irritant, semaine, nombre, round(habituel::numeric, 1)::float8 AS habituel, nouveau_bouton, verdict FROM analyses.alerte;
+SELECT id AS alerte_id, service, irritant, semaine, nombre, round(habituel::numeric, 1)::float8 AS habituel,
+       CASE WHEN nouveau_bouton THEN 'oui' ELSE 'non' END AS nouveau_bouton, verdict FROM analyses.alerte;
 
 CREATE TABLE rapport.enquete (
     enquete_id int PRIMARY KEY, alerte_id int NOT NULL, libelle text NOT NULL, origine text NOT NULL, fin text NOT NULL, nb_pourquoi int NOT NULL,

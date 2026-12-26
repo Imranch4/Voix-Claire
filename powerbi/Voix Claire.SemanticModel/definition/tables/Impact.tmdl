@@ -2,20 +2,20 @@ table Impact
 	lineageTag: 9f0b1ea3-dfa8-52fb-bbde-f0373a5d6a66
 
 	/// 1 = aucun effet. Règle écrite avant le calcul.
-	measure 'Effet estimé' = CALCULATE ( SELECTEDVALUE ( Impact[effet] ), KEEPFILTERS ( Impact[ordre] = 0 ) )
+	measure 'Effet estimé' = IF ( HASONEVALUE ( Impact[cas] ), CALCULATE ( SELECTEDVALUE ( Impact[effet] ), KEEPFILTERS ( Impact[ordre] = 0 ) ), BLANK () )
 		formatString: 0.00
 		lineageTag: 362137a2-74ff-57c1-826a-c578115180d6
 
 	/// Si elle contient 1, on ne peut pas conclure.
-	measure 'Fourchette de l''effet' = CALCULATE ( "de × " & FORMAT ( SELECTEDVALUE ( Impact[bas] ), "0.00" ) & " à × " & FORMAT ( SELECTEDVALUE ( Impact[haut] ), "0.00" ), KEEPFILTERS ( Impact[ordre] = 0 ) )
+	measure 'Fourchette de l''effet' = IF ( HASONEVALUE ( Impact[cas] ), CALCULATE ( "de × " & FORMAT ( SELECTEDVALUE ( Impact[bas] ), "0.00" ) & " à × " & FORMAT ( SELECTEDVALUE ( Impact[haut] ), "0.00" ), KEEPFILTERS ( Impact[ordre] = 0 ) ), BLANK () )
 		lineageTag: fe0c4896-a0ec-5bf4-a49e-b4b6b4a86f6e
 
 	/// Résultat officiel.
-	measure 'Verdict de la mesure' = CALCULATE ( SELECTEDVALUE ( Impact[verdict] ), KEEPFILTERS ( Impact[ordre] = 0 ) )
+	measure 'Verdict de la mesure' = IF ( HASONEVALUE ( Impact[cas] ), CALCULATE ( SELECTEDVALUE ( Impact[verdict] ), KEEPFILTERS ( Impact[ordre] = 0 ) ), "choisis un service" )
 		lineageTag: 4251e983-601a-58dd-b251-5c7d1294dd5e
 
 	/// Le chiffre trompeur : il oublie les saisons.
-	measure 'Variation avant / après sans témoin' = CALCULATE ( DIVIDE ( SELECTEDVALUE ( Impact[apres] ), SELECTEDVALUE ( Impact[avant] ) ) - 1, KEEPFILTERS ( Impact[ordre] = 0 ) )
+	measure 'Variation avant / après sans témoin' = IF ( HASONEVALUE ( Impact[cas] ), CALCULATE ( DIVIDE ( SELECTEDVALUE ( Impact[apres] ), SELECTEDVALUE ( Impact[avant] ) ) - 1, KEEPFILTERS ( Impact[ordre] = 0 ) ), BLANK () )
 		formatString: +0 %;-0 %;0 %
 		lineageTag: bf2a9cec-34ba-57f3-aaf6-cd4024b130a1
 

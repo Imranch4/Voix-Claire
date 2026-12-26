@@ -30,7 +30,7 @@ class PowerBI:
 
     def outil(self, nom: str, **demande) -> str:
         r = self._demander("tools/call", {"name": nom, "arguments": {"request": demande}})
-        texte = "\n".join(x.get("text", "") for x in r["content"])
+        texte = "\n".join(x.get("text") or x.get("resource", {}).get("text", "") for x in r["content"])
         if r.get("isError"):
             raise RuntimeError(texte)
         return texte

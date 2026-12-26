@@ -82,7 +82,7 @@ def main() -> None:
         brut = pbi.outil("dax_query_operations", operation="Execute", query=f"EVALUATE UNION({lignes})")
     finally:
         pbi.fermer()
-    lu = {int(n): float(v) for n, v in re.findall(r'"\[?n\]?"\s*:\s*(\d+)\s*,\s*"\[?v\]?"\s*:\s*(-?[\d.]+(?:[eE][-+]?\d+)?)', brut)}
+    lu = {int(n): float(v) for n, v in re.findall(r"^(\d+),(-?[\d.]+(?:E[-+]?\d+)?)\s*$", brut, re.M | re.I)}   # réponse en CSV
     if not lu:
         raise SystemExit("Réponse de Power BI non comprise :\n" + brut[:1500])
     bilan = []

@@ -77,7 +77,7 @@ table Alertes
 		annotation SummarizationSetBy = User
 
 	column nouveau_bouton
-		dataType: boolean
+		dataType: string
 		lineageTag: dc04895f-562f-50de-80be-3b451af081e1
 		summarizeBy: none
 		sourceColumn: nouveau_bouton
