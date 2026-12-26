@@ -44,6 +44,8 @@ dans le README.
 
 > **Mise à jour (étape 7) :** les 200 commentaires n'ont finalement **pas** été classés ni relus
 > par une personne. La référence est automatique : voir [07_classement.md](07_classement.md).
+>
+> **Mise à jour (étape 8) :** les deux cibles de l'alerte sont manquées : voir [08_alerte.md](08_alerte.md).
 
 **F1** : une note de 0 à 1 qui combine la *précision* (quand l'outil annonce un irritant,
 a-t-il raison ?) et le *rappel* (trouve-t-il tous les commentaires concernés ?).

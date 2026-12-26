@@ -93,3 +93,12 @@ def test_chaque_commentaire_est_classe_une_fois(base):
 
 def test_l_agent_lit_le_classement(agent):
     assert un(agent, "select count(distinct irritant) from analyses.classement") <= 12
+
+
+def test_les_volumes_par_semaine_ne_perdent_rien(base):
+    assert un(base, "select sum(nombre) from analyses.volume_semaine") == un(
+        base, "select count(*) from propre.commentaire where service is not null")
+
+
+def test_l_agent_lit_les_alertes(agent):
+    assert un(agent, "select count(*) from analyses.alerte") > 0
