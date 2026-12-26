@@ -1,0 +1,139 @@
+table Impact
+	lineageTag: 9f0b1ea3-dfa8-52fb-bbde-f0373a5d6a66
+
+	/// 1 = aucun effet. Règle écrite avant le calcul.
+	measure 'Effet estimé' = CALCULATE ( SELECTEDVALUE ( Impact[effet] ), KEEPFILTERS ( Impact[ordre] = 0 ) )
+		formatString: 0.00
+		lineageTag: 362137a2-74ff-57c1-826a-c578115180d6
+
+	/// Si elle contient 1, on ne peut pas conclure.
+	measure 'Fourchette de l''effet' = CALCULATE ( "de × " & FORMAT ( SELECTEDVALUE ( Impact[bas] ), "0.00" ) & " à × " & FORMAT ( SELECTEDVALUE ( Impact[haut] ), "0.00" ), KEEPFILTERS ( Impact[ordre] = 0 ) )
+		lineageTag: fe0c4896-a0ec-5bf4-a49e-b4b6b4a86f6e
+
+	/// Résultat officiel.
+	measure 'Verdict de la mesure' = CALCULATE ( SELECTEDVALUE ( Impact[verdict] ), KEEPFILTERS ( Impact[ordre] = 0 ) )
+		lineageTag: 4251e983-601a-58dd-b251-5c7d1294dd5e
+
+	/// Le chiffre trompeur : il oublie les saisons.
+	measure 'Variation avant / après sans témoin' = CALCULATE ( DIVIDE ( SELECTEDVALUE ( Impact[apres] ), SELECTEDVALUE ( Impact[avant] ) ) - 1, KEEPFILTERS ( Impact[ordre] = 0 ) )
+		formatString: +0 %;-0 %;0 %
+		lineageTag: bf2a9cec-34ba-57f3-aaf6-cd4024b130a1
+
+	column cas
+		dataType: string
+		lineageTag: fdf51b0d-9beb-570a-ac20-002478c30c26
+		summarizeBy: none
+		sourceColumn: cas
+
+		annotation SummarizationSetBy = User
+
+	column date_changement
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 07e90baf-d21a-5240-af10-ba9cfaf97941
+		summarizeBy: none
+		sourceColumn: date_changement
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column calcul
+		dataType: string
+		lineageTag: 28ee6ae3-21ec-5b14-9200-10e65dff9743
+		summarizeBy: none
+		sourceColumn: calcul
+		sortByColumn: ordre
+
+		annotation SummarizationSetBy = User
+
+	column ordre
+		dataType: int64
+		formatString: 0
+		lineageTag: 81dadc3f-2d4e-5055-8606-4dbe979eef94
+		summarizeBy: none
+		sourceColumn: ordre
+
+		annotation SummarizationSetBy = User
+
+	column avant
+		dataType: int64
+		formatString: 0
+		lineageTag: 57cf040b-7362-5dad-a6c4-482c47304d50
+		summarizeBy: none
+		sourceColumn: avant
+
+		annotation SummarizationSetBy = User
+
+	column apres
+		dataType: int64
+		formatString: 0
+		lineageTag: d7f15de2-58c2-5eb1-8451-67e42134fb5d
+		summarizeBy: none
+		sourceColumn: apres
+
+		annotation SummarizationSetBy = User
+
+	column temoins_avant
+		dataType: int64
+		formatString: 0
+		lineageTag: fdc44511-043c-5acb-b669-4dee8241fbac
+		summarizeBy: none
+		sourceColumn: temoins_avant
+
+		annotation SummarizationSetBy = User
+
+	column temoins_apres
+		dataType: int64
+		formatString: 0
+		lineageTag: f0cf1238-b082-5f24-9936-3ca8e6822c51
+		summarizeBy: none
+		sourceColumn: temoins_apres
+
+		annotation SummarizationSetBy = User
+
+	column effet
+		dataType: double
+		formatString: 0.00
+		lineageTag: e019bdd8-18b3-5a93-a806-20d67f07ebb8
+		summarizeBy: none
+		sourceColumn: effet
+
+		annotation SummarizationSetBy = User
+
+	column bas
+		dataType: double
+		formatString: 0.00
+		lineageTag: 5681795d-495c-5e1d-82c3-07ef0873db76
+		summarizeBy: none
+		sourceColumn: bas
+
+		annotation SummarizationSetBy = User
+
+	column haut
+		dataType: double
+		formatString: 0.00
+		lineageTag: bacaae0e-db70-5197-8ae4-2dc72aa57f1d
+		summarizeBy: none
+		sourceColumn: haut
+
+		annotation SummarizationSetBy = User
+
+	column verdict
+		dataType: string
+		lineageTag: bf6607b3-628b-51a6-b334-9a7936dca808
+		summarizeBy: none
+		sourceColumn: verdict
+
+		annotation SummarizationSetBy = User
+
+	partition 'rapport impact' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("127.0.0.1:5434", "voix_claire"),
+				    Lignes = Source{[Schema="rapport",Item="impact"]}[Data]
+				in
+				    Lignes
+
+	annotation PBI_ResultType = Table

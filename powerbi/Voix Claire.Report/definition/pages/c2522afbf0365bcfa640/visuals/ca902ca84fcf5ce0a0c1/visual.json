@@ -1,0 +1,46 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "ca902ca84fcf5ce0a0c1",
+  "position": {
+    "x": 20,
+    "y": 990,
+    "z": 10000,
+    "height": 85,
+    "width": 1880,
+    "tabOrder": 10000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Cause probable, à confirmer sur le terrain (Gemba). Une citation vraie peut être mal choisie : une personne juge les preuves.",
+                    "textStyle": {
+                      "fontSize": "12pt"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Les commentaires sont masqués. L'agent ne peut que lire. Commentaires publiés sur Services Publics+ (Licence Ouverte 2.0), pas tous les usagers. Projet personnel, sans lien avec Framatome.",
+                    "textStyle": {
+                      "fontSize": "12pt"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

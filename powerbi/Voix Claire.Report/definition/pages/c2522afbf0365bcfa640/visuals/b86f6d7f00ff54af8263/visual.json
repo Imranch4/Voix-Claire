@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "b86f6d7f00ff54af8263",
+  "position": {
+    "x": 898,
+    "y": 80,
+    "z": 4000,
+    "height": 115,
+    "width": 326,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Enquêtes"
+                    }
+                  },
+                  "Property": "Appels par enquête"
+                }
+              },
+              "queryRef": "Enquêtes.Appels par enquête",
+              "nativeQueryRef": "Appels par enquête"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

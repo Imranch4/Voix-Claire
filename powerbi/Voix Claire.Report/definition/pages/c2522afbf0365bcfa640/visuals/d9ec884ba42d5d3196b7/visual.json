@@ -1,0 +1,76 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "d9ec884ba42d5d3196b7",
+  "position": {
+    "x": 20,
+    "y": 755,
+    "z": 8000,
+    "height": 225,
+    "width": 930,
+    "tabOrder": 8000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Enquêtes"
+                    }
+                  },
+                  "Property": "conclusion"
+                }
+              },
+              "queryRef": "Enquêtes.conclusion",
+              "nativeQueryRef": "conclusion",
+              "displayName": "Conclusion, écrite par le programme"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Enquêtes"
+                    }
+                  },
+                  "Property": "fin"
+                }
+              },
+              "queryRef": "Enquêtes.fin",
+              "nativeQueryRef": "fin",
+              "displayName": "Fin de l'enquête"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Ce que l''enquête montre'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

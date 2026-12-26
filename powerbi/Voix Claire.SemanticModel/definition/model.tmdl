@@ -1,0 +1,20 @@
+model Model
+	culture: fr-FR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: fr-FR
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["rapport jour", "rapport irritant", "rapport service", "rapport commentaire", "rapport alerte", "rapport enquete", "rapport pourquoi", "rapport impact"]
+
+ref table Dates
+ref table Irritants
+ref table Services
+ref table Commentaires
+ref table Alertes
+ref table Enquêtes
+ref table Pourquoi
+ref table Impact

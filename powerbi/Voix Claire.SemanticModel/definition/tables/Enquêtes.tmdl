@@ -1,0 +1,154 @@
+table Enquêtes
+	lineageTag: 3a909ed7-d269-5836-af2f-b041710389f6
+
+	/// Enquêtes de l'agent avec le modèle principal.
+	measure 'Enquêtes menées' = COUNTROWS ( 'Enquêtes' )
+		formatString: #,0
+		lineageTag: cbe24ca7-2b69-57aa-8810-2b0019b26e1b
+
+	/// Ne change pas quand on choisit une enquête.
+	measure 'Enquêtes menées au total' = CALCULATE ( [Enquêtes menées], REMOVEFILTERS () )
+		formatString: #,0
+		lineageTag: 1ff20876-a4e2-5424-8ef3-969619334523
+
+	/// Chaque preuve a été vérifiée par le programme.
+	measure 'Pourquoi prouvés' = SUM ( 'Enquêtes'[nb_pourquoi] )
+		formatString: #,0
+		lineageTag: 04efc390-8048-5127-b192-9be220235d3c
+
+	/// Sur 5 au maximum.
+	measure 'Pourquoi par enquête' = DIVIDE ( [Pourquoi prouvés], [Enquêtes menées] )
+		formatString: #,0.0
+		lineageTag: d0755352-7931-586a-97d0-7170cb3b97dd
+
+	/// Appels à l'IA. Le quota gratuit est de 100 par jour.
+	measure 'Appels par enquête' = AVERAGE ( 'Enquêtes'[appels] )
+		formatString: #,0.0
+		lineageTag: 276235da-41ef-5ddc-b2c8-3ed8f71d954b
+
+	/// Agent et relecteur.
+	measure 'Jetons par enquête' = AVERAGE ( 'Enquêtes'[jetons] )
+		formatString: #,0
+		lineageTag: a8b77ec2-df18-59d3-a2c6-c33f47b292ca
+
+	/// Écrite par le programme, pas par l'IA.
+	measure 'Conclusion de l''enquête' = SELECTEDVALUE ( 'Enquêtes'[conclusion], "Choisis une enquête dans la liste." )
+		lineageTag: ae0f9624-5981-53ac-be6b-72605cf89c64
+
+	/// Ce qu'il faudrait vérifier pour aller plus loin.
+	measure 'Ce qui manque' = SELECTEDVALUE ( 'Enquêtes'[ce_qui_manque], "" )
+		lineageTag: f6cf8cf1-5d83-5607-b11c-1943a0eef8d5
+
+	column enquete_id
+		dataType: int64
+		isKey
+		formatString: 0
+		lineageTag: 432b9c66-b40c-5014-80bb-c2ec2a223512
+		summarizeBy: none
+		sourceColumn: enquete_id
+
+		annotation SummarizationSetBy = User
+
+	column alerte_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 2e700fb9-e688-50ca-b97a-dc1510250f1b
+		summarizeBy: none
+		sourceColumn: alerte_id
+
+		annotation SummarizationSetBy = User
+
+	column libelle
+		dataType: string
+		lineageTag: 097afec6-0d90-5ef6-b491-1dc637d1b41a
+		summarizeBy: none
+		sourceColumn: libelle
+
+		annotation SummarizationSetBy = User
+
+	column origine
+		dataType: string
+		lineageTag: 6d606b14-77c7-58f6-a753-9b8e85345d14
+		summarizeBy: none
+		sourceColumn: origine
+
+		annotation SummarizationSetBy = User
+
+	column fin
+		dataType: string
+		lineageTag: 6657ac4b-f204-5e4f-b655-78abb26ee90e
+		summarizeBy: none
+		sourceColumn: fin
+
+		annotation SummarizationSetBy = User
+
+	column nb_pourquoi
+		dataType: int64
+		formatString: 0
+		lineageTag: 0dbe6edd-0f09-54d1-9a36-15c9925f4505
+		summarizeBy: none
+		sourceColumn: nb_pourquoi
+
+		annotation SummarizationSetBy = User
+
+	column appels
+		dataType: int64
+		formatString: 0
+		lineageTag: 100a92a2-42ed-5ba9-b610-2a60eb5912e6
+		summarizeBy: none
+		sourceColumn: appels
+
+		annotation SummarizationSetBy = User
+
+	column jetons
+		dataType: int64
+		formatString: 0
+		lineageTag: cb238cf0-bb04-5749-883f-ae9fe26eecc7
+		summarizeBy: none
+		sourceColumn: jetons
+
+		annotation SummarizationSetBy = User
+
+	column secondes
+		dataType: double
+		formatString: 0.00
+		lineageTag: 03e6b349-f4c8-5d9d-8803-abf5e4c90a9d
+		summarizeBy: none
+		sourceColumn: secondes
+
+		annotation SummarizationSetBy = User
+
+	column conclusion
+		dataType: string
+		lineageTag: b0d660e0-fdbb-5035-9a33-af3c9d04c51f
+		summarizeBy: none
+		sourceColumn: conclusion
+
+		annotation SummarizationSetBy = User
+
+	column ce_qui_manque
+		dataType: string
+		lineageTag: 2bb1f2b6-ecd9-5df4-a9ee-986b43af9be9
+		summarizeBy: none
+		sourceColumn: ce_qui_manque
+
+		annotation SummarizationSetBy = User
+
+	column etat_fiche
+		dataType: string
+		lineageTag: 7a1ec036-4682-5762-b1f2-b109771ea680
+		summarizeBy: none
+		sourceColumn: etat_fiche
+
+		annotation SummarizationSetBy = User
+
+	partition 'rapport enquete' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("127.0.0.1:5434", "voix_claire"),
+				    Lignes = Source{[Schema="rapport",Item="enquete"]}[Data]
+				in
+				    Lignes
+
+	annotation PBI_ResultType = Table

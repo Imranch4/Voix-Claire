@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "e27953c4f48e5bee8910",
+  "position": {
+    "x": 1172,
+    "y": 80,
+    "z": 8000,
+    "height": 115,
+    "width": 276,
+    "tabOrder": 8000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Alertes"
+                    }
+                  },
+                  "Property": "Fausses alertes au test 2025-2026"
+                }
+              },
+              "queryRef": "Alertes.Fausses alertes au test 2025-2026",
+              "nativeQueryRef": "Fausses alertes au test 2025-2026"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

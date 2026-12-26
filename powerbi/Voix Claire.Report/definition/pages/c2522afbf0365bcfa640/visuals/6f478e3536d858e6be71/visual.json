@@ -1,0 +1,139 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "6f478e3536d858e6be71",
+  "position": {
+    "x": 560,
+    "y": 210,
+    "z": 7000,
+    "height": 530,
+    "width": 1340,
+    "tabOrder": 7000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Pourquoi"
+                    }
+                  },
+                  "Property": "rang"
+                }
+              },
+              "queryRef": "Pourquoi.rang",
+              "nativeQueryRef": "rang",
+              "displayName": "N°"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Pourquoi"
+                    }
+                  },
+                  "Property": "pourquoi"
+                }
+              },
+              "queryRef": "Pourquoi.pourquoi",
+              "nativeQueryRef": "pourquoi",
+              "displayName": "Pourquoi ?"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Pourquoi"
+                    }
+                  },
+                  "Property": "reponse"
+                }
+              },
+              "queryRef": "Pourquoi.reponse",
+              "nativeQueryRef": "reponse",
+              "displayName": "Réponse"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Pourquoi"
+                    }
+                  },
+                  "Property": "type_preuve"
+                }
+              },
+              "queryRef": "Pourquoi.type_preuve",
+              "nativeQueryRef": "type_preuve",
+              "displayName": "Type de preuve"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Pourquoi"
+                    }
+                  },
+                  "Property": "preuve"
+                }
+              },
+              "queryRef": "Pourquoi.preuve",
+              "nativeQueryRef": "preuve",
+              "displayName": "Preuve"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Pourquoi"
+                  }
+                },
+                "Property": "rang"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": false
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Chaque réponse a une preuve vérifiée par le programme'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

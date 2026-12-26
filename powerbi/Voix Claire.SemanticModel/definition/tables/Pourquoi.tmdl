@@ -1,0 +1,63 @@
+table Pourquoi
+	lineageTag: 6f4bfd48-7b82-55bb-bddd-055fbfdd71af
+
+	column enquete_id
+		dataType: int64
+		formatString: 0
+		lineageTag: eee66f9e-ecf9-5044-83c0-bdb492aeb699
+		summarizeBy: none
+		sourceColumn: enquete_id
+
+		annotation SummarizationSetBy = User
+
+	column rang
+		dataType: int64
+		formatString: 0
+		lineageTag: 515cf628-cd7a-5553-868b-1b3397659ef4
+		summarizeBy: none
+		sourceColumn: rang
+
+		annotation SummarizationSetBy = User
+
+	column pourquoi
+		dataType: string
+		lineageTag: b8a03000-7188-51c7-9f1e-0616c1ab7b0c
+		summarizeBy: none
+		sourceColumn: pourquoi
+
+		annotation SummarizationSetBy = User
+
+	column reponse
+		dataType: string
+		lineageTag: 735db46f-389c-5cc4-9289-4d4d4c2e10e1
+		summarizeBy: none
+		sourceColumn: reponse
+
+		annotation SummarizationSetBy = User
+
+	column type_preuve
+		dataType: string
+		lineageTag: 0e3d4400-bf46-590b-b688-5fec647e4358
+		summarizeBy: none
+		sourceColumn: type_preuve
+
+		annotation SummarizationSetBy = User
+
+	column preuve
+		dataType: string
+		lineageTag: c05463b5-4dda-5b91-80ec-5e0e1937c7c9
+		summarizeBy: none
+		sourceColumn: preuve
+
+		annotation SummarizationSetBy = User
+
+	partition 'rapport pourquoi' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("127.0.0.1:5434", "voix_claire"),
+				    Lignes = Source{[Schema="rapport",Item="pourquoi"]}[Data]
+				in
+				    Lignes
+
+	annotation PBI_ResultType = Table

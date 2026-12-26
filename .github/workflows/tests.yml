@@ -47,7 +47,7 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: Tester le masquage, les mots-clés, le modèle, l'alerte et l'agent (rapide, sans base)
-        run: python -m pytest -q tests/test_masquage.py tests/test_mots_cles.py tests/test_classement.py tests/test_alerte.py tests/test_agent.py tests/test_impact.py
+        run: python -m pytest -q tests/test_masquage.py tests/test_mots_cles.py tests/test_classement.py tests/test_alerte.py tests/test_agent.py tests/test_impact.py tests/test_evaluation.py
 
       # Le fichier pèse 290 Mo : on le garde d'une fois sur l'autre.
       # La clé change si le script de téléchargement change, donc si la version figée change.

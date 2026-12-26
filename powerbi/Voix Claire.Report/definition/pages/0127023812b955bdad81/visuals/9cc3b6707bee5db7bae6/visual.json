@@ -1,0 +1,184 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "9cc3b6707bee5db7bae6",
+  "position": {
+    "x": 20,
+    "y": 625,
+    "z": 11000,
+    "height": 355,
+    "width": 1880,
+    "tabOrder": 11000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Alertes"
+                    }
+                  },
+                  "Property": "alerte_id"
+                }
+              },
+              "queryRef": "Alertes.alerte_id",
+              "nativeQueryRef": "alerte_id",
+              "displayName": "N°"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Alertes"
+                    }
+                  },
+                  "Property": "semaine"
+                }
+              },
+              "queryRef": "Alertes.semaine",
+              "nativeQueryRef": "semaine",
+              "displayName": "Semaine du"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Alertes"
+                    }
+                  },
+                  "Property": "service"
+                }
+              },
+              "queryRef": "Alertes.service",
+              "nativeQueryRef": "service",
+              "displayName": "Service"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Irritants"
+                    }
+                  },
+                  "Property": "libelle"
+                }
+              },
+              "queryRef": "Irritants.libelle",
+              "nativeQueryRef": "libelle",
+              "displayName": "Irritant"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Alertes"
+                    }
+                  },
+                  "Property": "nombre"
+                }
+              },
+              "queryRef": "Alertes.nombre",
+              "nativeQueryRef": "nombre",
+              "displayName": "Commentaires"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Alertes"
+                    }
+                  },
+                  "Property": "habituel"
+                }
+              },
+              "queryRef": "Alertes.habituel",
+              "nativeQueryRef": "habituel",
+              "displayName": "Moyenne des 8 semaines d'avant"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Alertes"
+                    }
+                  },
+                  "Property": "nouveau_bouton"
+                }
+              },
+              "queryRef": "Alertes.nouveau_bouton",
+              "nativeQueryRef": "nouveau_bouton",
+              "displayName": "Nouveau bouton d'avis ?"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Alertes"
+                    }
+                  },
+                  "Property": "verdict"
+                }
+              },
+              "queryRef": "Alertes.verdict",
+              "nativeQueryRef": "verdict",
+              "displayName": "Vu après coup"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Alertes"
+                  }
+                },
+                "Property": "semaine"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": false
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Les alertes, de la plus récente à la plus ancienne'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

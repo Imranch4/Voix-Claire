@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "fc9e710e5aef5f79aa95",
+  "position": {
+    "x": 1236,
+    "y": 80,
+    "z": 5000,
+    "height": 115,
+    "width": 326,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Enquêtes"
+                    }
+                  },
+                  "Property": "Jetons par enquête"
+                }
+              },
+              "queryRef": "Enquêtes.Jetons par enquête",
+              "nativeQueryRef": "Jetons par enquête"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

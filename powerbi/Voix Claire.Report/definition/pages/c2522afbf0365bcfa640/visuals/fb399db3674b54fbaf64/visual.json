@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "fb399db3674b54fbaf64",
+  "position": {
+    "x": 1574,
+    "y": 80,
+    "z": 6000,
+    "height": 115,
+    "width": 326,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Enquêtes"
+                    }
+                  },
+                  "Property": "Enquêtes menées au total"
+                }
+              },
+              "queryRef": "Enquêtes.Enquêtes menées au total",
+              "nativeQueryRef": "Enquêtes menées au total"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

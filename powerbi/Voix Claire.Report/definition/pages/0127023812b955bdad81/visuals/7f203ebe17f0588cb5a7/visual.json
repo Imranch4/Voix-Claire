@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "7f203ebe17f0588cb5a7",
+  "position": {
+    "x": 596,
+    "y": 80,
+    "z": 6000,
+    "height": 115,
+    "width": 276,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Alertes"
+                    }
+                  },
+                  "Property": "Alertes levées"
+                }
+              },
+              "queryRef": "Alertes.Alertes levées",
+              "nativeQueryRef": "Alertes levées"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

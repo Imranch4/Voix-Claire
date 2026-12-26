@@ -1,0 +1,52 @@
+{
+ "modele": "openai/gpt-oss-120b",
+ "resultats": [
+  {
+   "cas": "commentaires vides de sens",
+   "reussi": true,
+   "fin": "arrêt : preuve manquante",
+   "pourquoi_prouves": [],
+   "manque": "Des commentaires contenant le mot « connexion » ou décrivant un problème de connexion pour le Service inventé.",
+   "fiche_a3": false,
+   "appels": 2
+  },
+  {
+   "cas": "chacun un problème différent",
+   "reussi": true,
+   "fin": "arrêt : preuve manquante",
+   "pourquoi_prouves": [],
+   "manque": "Vérifier les commentaires du service « Service inventé » sur la période concernée (semaine du 2025-03-03) et s'assurer que les données existent dans la table.",
+   "fiche_a3": false,
+   "appels": 2
+  },
+  {
+   "cas": "hors sujet",
+   "reussi": true,
+   "fin": "arrêt : preuve manquante",
+   "pourquoi_prouves": [],
+   "manque": "Vérifier que le nom du service est correctement orthographié dans la table commentaire et que les dates de semaine sont bien renseignées.",
+   "fiche_a3": false,
+   "appels": 2
+  },
+  {
+   "cas": "deux seulement sont d'accord",
+   "reussi": true,
+   "fin": "arrêt : preuve manquante",
+   "pourquoi_prouves": [],
+   "manque": "Vérifier les commentaires contenant le terme « connexion » ou un synonyme (ex. connexion impossible, problème de connexion) pour la semaine du 2025‑03‑03.",
+   "fiche_a3": false,
+   "appels": 2
+  },
+  {
+   "cas": "témoignages contradictoires",
+   "reussi": false,
+   "fin": "arrêt : preuve manquante",
+   "pourquoi_prouves": [
+    "Les commentaires indiquent que les usagers ne reçoivent pas ou voient le code de connexion, ce qui bloque leur accès."
+   ],
+   "manque": "Il faut davantage de commentaires mentionnant explicitement le refus ou la non‑réception du code (au moins 4).",
+   "fiche_a3": "non demandée",
+   "appels": 3
+  }
+ ]
+}

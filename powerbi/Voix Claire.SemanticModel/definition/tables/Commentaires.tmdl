@@ -1,0 +1,80 @@
+table Commentaires
+	lineageTag: 7070269b-4611-53b7-94ab-ae4a7a03c57f
+
+	/// Commentaires négatifs sur une démarche en ligne, à leur date de publication.
+	measure 'Commentaires publiés' = COUNTROWS ( Commentaires )
+		formatString: #,0
+		lineageTag: 55be38f6-0051-5ec5-9f7c-7a95f42efe36
+
+	/// Sans ceux qui ne parlent pas d'un problème numérique.
+	measure 'Commentaires numériques' = CALCULATE ( [Commentaires publiés], KEEPFILTERS ( Irritants[irritant] <> "hors_numerique" ) )
+		formatString: #,0
+		lineageTag: 341002db-419d-5184-80b4-560b926c9757
+
+	/// Part des commentaires publiés, jamais « des usagers ».
+	measure 'Part des commentaires publiés' = DIVIDE ( [Commentaires publiés], CALCULATE ( [Commentaires publiés], REMOVEFILTERS ( Irritants ) ) )
+		formatString: 0.0 %;-0.0 %;0.0 %
+		lineageTag: 718975c7-d66f-5f67-a3b8-2a6d8db81f83
+
+	/// Le même compte, à la date d'écriture : c'est elle qui sert à mesurer un impact.
+	measure 'Commentaires écrits' = CALCULATE ( [Commentaires publiés], USERELATIONSHIP ( Commentaires[ecrit_le], Dates[jour] ) )
+		formatString: #,0
+		lineageTag: a137e89a-a76f-5627-bc94-68f57811f346
+
+	column id
+		dataType: int64
+		formatString: 0
+		lineageTag: 2bc64870-ef81-593b-9142-c65b95675592
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = User
+
+	column service
+		dataType: string
+		lineageTag: f5844d78-dd83-51d9-acdc-85ecde0fc2fb
+		summarizeBy: none
+		sourceColumn: service
+
+		annotation SummarizationSetBy = User
+
+	column irritant
+		dataType: string
+		lineageTag: 73536e88-8603-5e6c-aa42-462f98319ef0
+		summarizeBy: none
+		sourceColumn: irritant
+
+		annotation SummarizationSetBy = User
+
+	column publie_le
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 80971adc-ee2b-5399-aab9-4b353695fc39
+		summarizeBy: none
+		sourceColumn: publie_le
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ecrit_le
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 069239e1-072c-5e59-8d42-7b0e69b5c817
+		summarizeBy: none
+		sourceColumn: ecrit_le
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition 'rapport commentaire' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("127.0.0.1:5434", "voix_claire"),
+				    Lignes = Source{[Schema="rapport",Item="commentaire"]}[Data]
+				in
+				    Lignes
+
+	annotation PBI_ResultType = Table
