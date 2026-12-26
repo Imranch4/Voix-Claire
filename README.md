@@ -7,7 +7,7 @@
 Trois briques prévues :
 
 1. **Agent enquêteur** : un agent IA mène les « 5 pourquoi ». À chaque « pourquoi », il doit apporter une preuve (une requête SQL ou des commentaires cités). Sans preuve, il s'arrête et dit ce qui manque.
-2. **Alerte sur les irritants naissants** : un problème qui monte vite est signalé avant de devenir le premier sujet de plainte.
+2. **Alerte sur les irritants naissants** : un problème qui monte vite est signalé la semaine même. Le but de départ, prévenir 14 jours avant, **n'est pas atteint** ([étape 8](docs/08_alerte.md)).
 3. **Mesure d'impact** : comparer avant et après une action, mais aussi avec des services semblables qui n'ont pas changé.
 
 L'agent propose une cause **probable**. Seul le terrain (Gemba) peut la confirmer.
@@ -36,6 +36,7 @@ Les 200 étiquettes qui servent à comparer les méthodes viennent d'un **outil 
 - [Étape 5 : l'organisation](docs/05_organisation.md)
 - [Étape 6 : les données et le masquage](docs/06_donnees.md)
 - [Étape 7 : le classement](docs/07_classement.md)
+- [Étape 8 : l'alerte](docs/08_alerte.md)
 
 ## Lien avec Flux Clair
 
