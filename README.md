@@ -38,6 +38,7 @@ Les 200 étiquettes qui servent à comparer les méthodes viennent d'un **outil 
 - [Étape 7 : le classement](docs/07_classement.md)
 - [Étape 8 : l'alerte](docs/08_alerte.md)
 - [Étape 9 : l'agent enquêteur](docs/09_agent.md)
+- [Étape 10 : la mesure d'impact](docs/10_impact.md)
 
 ## Lien avec Flux Clair
 

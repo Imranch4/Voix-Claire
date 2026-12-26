@@ -109,6 +109,18 @@ def mesurer(series: dict, nom: str, jour: int, temoins: list[str], semaines: int
             "faux_services_aussi_forts": sum(abs(x) >= abs(e) for x in autres.values())}
 
 
+def meme_saison(service: np.ndarray, temoin: np.ndarray, jour: int, semaines: int = SEMAINES) -> dict:
+    """AJOUTÉ APRÈS COUP : compare « après » aux mêmes semaines un an plus tôt, pour enlever l'effet des saisons.
+    C'est une piste, pas le résultat officiel : l'idée est venue en regardant les données."""
+    avant = jour - 364
+    e = lambda j: sum(s * np.log((total(v, j, semaines) + 0.5) / (total(v, j - 364, semaines) + 0.5)) for s, v in ((1, service), (-1, temoin)))
+    # Une fausse date n'est possible que si son « après » finit avant le vrai changement, et si l'année d'avant existe.
+    faux = {date.fromordinal(JOUR_0.toordinal() + j).isoformat(): round(float(np.exp(e(j))), 2) for j in range(jour - 7 * semaines, 363, -28)}
+    return {"un_an_avant": int(total(service, avant, semaines)), "apres": int(total(service, jour, semaines)),
+            "temoins_un_an_avant": int(total(temoin, avant, semaines)), "temoins_apres": int(total(temoin, jour, semaines)),
+            "effet": round(float(np.exp(e(jour))), 2), "fausses_dates": faux}
+
+
 def lire(c, irritants: list[str] | None = None, motif: str | None = None, sans_nouveau_bouton: bool = False) -> dict:
     """Commentaires par service et par jour, à la date d'ÉCRITURE : c'est elle qui suit le changement."""
     lignes = c.execute("""
@@ -139,6 +151,7 @@ def main() -> None:
         avis = choisir_temoins(base, nom, jour)
         temoins = sorted(s for s, raison in avis.items() if raison is None)
         complet = lambda series: {s: series.get(s, vide) for s in (nom, *temoins)}
+        tous = [s for s in avis if s not in EXCLUS]
         sortie[cle] = {
             "service": nom, "date": cas["date"].isoformat(), "role": cas["role"], "source": cas["source"], "semaines": SEMAINES,
             "temoins": temoins, "candidats_refuses": {s: x for s, x in avis.items() if x},
@@ -148,6 +161,10 @@ def main() -> None:
                 "connexion, FranceConnect et compte": mesurer(complet(large), nom, jour, temoins),
                 "sans les nouveaux boutons d'avis": mesurer(complet(sans), nom, jour, temoins),
                 "tous les commentaires": mesurer(complet(tout), nom, jour, temoins)},
+            "apres_coup": {"meme_saison_un_an_avant": meme_saison(base[nom], sum(base[t] for t in tous), jour),
+                           "temoins": len(tous),
+                           "par_mois": {f"{a}-{m:02}": int(base[nom][(date(a, m, 1) - JOUR_0).days:(date(a + m // 12, m % 12 + 1, 1) - JOUR_0).days].sum())
+                                        for a in (2023, 2024, 2025) for m in range(1, 13) if (a, m) > (2023, 1)}},
             "commentaires_sur_un_code": {"avant": int(total(code.get(nom, vide), jour - 7 * SEMAINES, SEMAINES)),
                                          "apres": int(total(code.get(nom, vide), jour, SEMAINES))}}
     (RACINE / "docs" / "resultats" / "10_impact.json").write_text(

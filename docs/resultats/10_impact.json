@@ -1,0 +1,668 @@
+{
+ "CAF": {
+  "service": "CAF",
+  "date": "2024-12-10",
+  "role": "cas principal",
+  "source": "https://www.caf.fr/professionnels/presse/publications/l-acces-l-espace-mon-compte-sur-caffr-desormais-securise-avec-une-double-authentification",
+  "semaines": 26,
+  "temoins": [
+   "Compte association",
+   "MSA",
+   "Système d'information sur les armes (SIA)"
+  ],
+  "candidats_refuses": {
+   "Agence France Travail (AFT)": "code de connexion ajouté progressivement, date de début inconnue",
+   "AGIRC-ARRCO": "tendance différente (écart × 12.4)",
+   "ANAH": "tendance différente (écart × 11.1)",
+   "ANEF": "tendance différente (écart × 2.5)",
+   "Caisse des dépôts (CDC)": "tendance différente (écart × 6.3)",
+   "Caisse régionale URSSAF": "tendance différente (écart × 6.9)",
+   "Carsat": "code de sécurité ajouté vers novembre 2024",
+   "Centre national CESU": "tendance différente (écart × 3.5)",
+   "CNAM": "tendance différente (écart × 8.5)",
+   "CPAM": "tendance différente (écart × 6.1)",
+   "Ensap.gouv.fr": "tendance différente (écart × 8.2)",
+   "Franceconnect": "sert à se connecter aux autres services",
+   "France Titres - ANTS": "tendance différente (écart × 5.8)",
+   "Impots.gouv.fr": "code ajouté le 25 juin 2025",
+   "INPI - Institut National de la Propriété Industrielle": "tendance différente (écart × 7.3)",
+   "INSEE": "tendance différente (écart × 375.5)",
+   "Maprim'renov": "tendance différente (écart × 6.3)",
+   "Messervices.etudiant.gouv.fr": "tendance différente (écart × 9.3)",
+   "Mon Compte Formation": "tendance différente (écart × 4.1)",
+   "Préfecture": "tendance différente (écart × 38.0)",
+   "Réseau consulaire": "tendance différente (écart × 4.1)",
+   "Réseau des rectorats et DSDEN": "tendance différente (écart × 3.9)",
+   "Service des Impôts des particuliers": "même site que impots.gouv.fr",
+   "Service-public.gouv.fr": "tendance différente (écart × 3.7)"
+  },
+  "resultat": {
+   "avant": 76,
+   "apres": 44,
+   "temoins_avant": 56,
+   "temoins_apres": 30,
+   "effet": 1.08,
+   "fourchette_hasard": [
+    0.37,
+    3.2
+   ],
+   "fourchette": [
+    0.15,
+    7.83
+   ],
+   "effet_visible": false,
+   "fausses_dates": {
+    "2024-06-11": 1.03,
+    "2024-05-14": 0.83,
+    "2024-04-16": 0.55,
+    "2024-03-19": 0.75,
+    "2024-02-20": 0.66,
+    "2024-01-23": 0.47,
+    "2023-12-26": 0.17,
+    "2023-11-28": 0.14,
+    "2023-10-31": 0.19,
+    "2023-10-03": 0.33,
+    "2023-09-05": 0.38,
+    "2023-08-08": 0.41,
+    "2023-07-11": 1.49
+   },
+   "meme_date_un_an_avant": 0.11,
+   "faux_services": {
+    "Compte association": 0.23,
+    "MSA": 1.66,
+    "Système d'information sur les armes (SIA)": 1.78
+   },
+   "faux_services_aussi_forts": 3
+  },
+  "variantes": {
+   "13 semaines": {
+    "avant": 26,
+    "apres": 22,
+    "temoins_avant": 41,
+    "temoins_apres": 21,
+    "effet": 1.64,
+    "fourchette_hasard": [
+     0.74,
+     5.18
+    ],
+    "fourchette": [
+     0.2,
+     13.13
+    ],
+    "effet_visible": false,
+    "fausses_dates": {
+     "2024-09-10": 0.2,
+     "2024-08-13": 0.12,
+     "2024-07-16": 1.56,
+     "2024-06-18": 4.81,
+     "2024-05-21": 7.99,
+     "2024-04-23": 2.2,
+     "2024-03-26": 0.3,
+     "2024-02-27": 0.23,
+     "2024-01-30": 0.43,
+     "2024-01-02": 0.44,
+     "2023-12-05": 0.33,
+     "2023-11-07": 0.27,
+     "2023-10-10": 0.28,
+     "2023-09-12": 0.69,
+     "2023-08-15": 0.53,
+     "2023-07-18": 2.48,
+     "2023-06-20": 3.91,
+     "2023-05-23": 1.35,
+     "2023-04-25": 1.27
+    },
+    "meme_date_un_an_avant": 0.21,
+    "faux_services": {
+     "Compte association": 0.13,
+     "MSA": 2.48,
+     "Système d'information sur les armes (SIA)": 2.31
+    },
+    "faux_services_aussi_forts": 3
+   },
+   "connexion, FranceConnect et compte": {
+    "avant": 85,
+    "apres": 52,
+    "temoins_avant": 103,
+    "temoins_apres": 57,
+    "effet": 1.11,
+    "fourchette_hasard": [
+     0.5,
+     2.75
+    ],
+    "fourchette": [
+     0.06,
+     19.76
+    ],
+    "effet_visible": false,
+    "fausses_dates": {
+     "2024-06-11": 1.96,
+     "2024-05-14": 1.18,
+     "2024-04-16": 0.38,
+     "2024-03-19": 0.23,
+     "2024-02-20": 0.15,
+     "2024-01-23": 0.11,
+     "2023-12-26": 0.06,
+     "2023-11-28": 0.11,
+     "2023-10-31": 0.18,
+     "2023-10-03": 0.58,
+     "2023-09-05": 0.85,
+     "2023-08-08": 1.07,
+     "2023-07-11": 1.97
+    },
+    "meme_date_un_an_avant": 0.07,
+    "faux_services": {
+     "Compte association": 0.57,
+     "MSA": 2.0,
+     "Système d'information sur les armes (SIA)": 0.89
+    },
+    "faux_services_aussi_forts": 3
+   },
+   "sans les nouveaux boutons d'avis": {
+    "avant": 68,
+    "apres": 34,
+    "temoins_avant": 32,
+    "temoins_apres": 11,
+    "effet": 1.42,
+    "fourchette_hasard": [
+     0.35,
+     5.59
+    ],
+    "fourchette": [
+     0.29,
+     7.04
+    ],
+    "effet_visible": false,
+    "fausses_dates": {
+     "2024-06-11": 0.96,
+     "2024-05-14": 0.85,
+     "2024-04-16": 0.85,
+     "2024-03-19": 1.7,
+     "2024-02-20": 1.36,
+     "2024-01-23": 1.13,
+     "2023-12-26": 0.35,
+     "2023-11-28": 0.2,
+     "2023-10-31": 0.23,
+     "2023-10-03": 0.33,
+     "2023-09-05": 0.38,
+     "2023-08-08": 0.41,
+     "2023-07-11": 1.49
+    },
+    "meme_date_un_an_avant": 0.19,
+    "faux_services": {
+     "Compte association": 0.25,
+     "MSA": 3.98,
+     "Système d'information sur les armes (SIA)": 2.83
+    },
+    "faux_services_aussi_forts": 3
+   },
+   "tous les commentaires": {
+    "avant": 631,
+    "apres": 649,
+    "temoins_avant": 408,
+    "temoins_apres": 302,
+    "effet": 1.39,
+    "fourchette_hasard": [
+     1.07,
+     1.81
+    ],
+    "fourchette": [
+     0.41,
+     4.75
+    ],
+    "effet_visible": false,
+    "fausses_dates": {
+     "2024-06-11": 0.63,
+     "2024-05-14": 0.51,
+     "2024-04-16": 0.37,
+     "2024-03-19": 0.29,
+     "2024-02-20": 0.3,
+     "2024-01-23": 0.32,
+     "2023-12-26": 0.44,
+     "2023-11-28": 0.57,
+     "2023-10-31": 0.8,
+     "2023-10-03": 1.19,
+     "2023-09-05": 1.72,
+     "2023-08-08": 1.64,
+     "2023-07-11": 1.49
+    },
+    "meme_date_un_an_avant": 0.47,
+    "faux_services": {
+     "Compte association": 0.92,
+     "MSA": 1.64,
+     "Système d'information sur les armes (SIA)": 0.56
+    },
+    "faux_services_aussi_forts": 2
+   }
+  },
+  "apres_coup": {
+   "meme_saison_un_an_avant": {
+    "un_an_avant": 16,
+    "apres": 44,
+    "temoins_un_an_avant": 386,
+    "temoins_apres": 492,
+    "effet": 2.12,
+    "fausses_dates": {
+     "2024-06-11": 0.54,
+     "2024-05-14": 0.67,
+     "2024-04-16": 0.62,
+     "2024-03-19": 0.47,
+     "2024-02-20": 0.42,
+     "2024-01-23": 0.28
+    }
+   },
+   "temoins": 22,
+   "par_mois": {
+    "2023-02": 7,
+    "2023-03": 2,
+    "2023-04": 3,
+    "2023-05": 1,
+    "2023-06": 5,
+    "2023-07": 28,
+    "2023-08": 14,
+    "2023-09": 3,
+    "2023-10": 6,
+    "2023-11": 5,
+    "2023-12": 12,
+    "2024-01": 2,
+    "2024-02": 6,
+    "2024-03": 0,
+    "2024-04": 1,
+    "2024-05": 2,
+    "2024-06": 0,
+    "2024-07": 28,
+    "2024-08": 18,
+    "2024-09": 12,
+    "2024-10": 12,
+    "2024-11": 3,
+    "2024-12": 6,
+    "2025-01": 7,
+    "2025-02": 6,
+    "2025-03": 14,
+    "2025-04": 9,
+    "2025-05": 2,
+    "2025-06": 6,
+    "2025-07": 24,
+    "2025-08": 13,
+    "2025-09": 7,
+    "2025-10": 8,
+    "2025-11": 13,
+    "2025-12": 11
+   }
+  },
+  "commentaires_sur_un_code": {
+   "avant": 4,
+   "apres": 11
+  }
+ },
+ "impots": {
+  "service": "Impots.gouv.fr",
+  "date": "2025-06-25",
+  "role": "cas de vérification",
+  "source": "https://www.service-public.gouv.fr/particuliers/actualites/A18387",
+  "semaines": 26,
+  "temoins": [
+   "AGIRC-ARRCO",
+   "ANEF",
+   "CNAM",
+   "CPAM",
+   "Caisse régionale URSSAF",
+   "Centre national CESU",
+   "INPI - Institut National de la Propriété Industrielle",
+   "MSA",
+   "Maprim'renov",
+   "Messervices.etudiant.gouv.fr"
+  ],
+  "candidats_refuses": {
+   "Agence France Travail (AFT)": "code de connexion ajouté progressivement, date de début inconnue",
+   "CAF": "code ajouté le 10 décembre 2024",
+   "Caisse des dépôts (CDC)": "tendance différente (écart × 5.2)",
+   "Carsat": "code de sécurité ajouté vers novembre 2024",
+   "Compte association": "tendance différente (écart × 7.4)",
+   "Ensap.gouv.fr": "tendance différente (écart × 4.2)",
+   "Franceconnect": "sert à se connecter aux autres services",
+   "France Titres - ANTS": "tendance différente (écart × 3.6)",
+   "INSEE": "tendance différente (écart × 42.2)",
+   "Ministère du Travail, de l'Emploi et de l'Insertion": "tendance différente (écart × 4.8)",
+   "Mon Compte Formation": "tendance différente (écart × 4.2)",
+   "Réseau consulaire": "tendance différente (écart × 28.2)",
+   "Réseau des rectorats et DSDEN": "tendance différente (écart × 2.3)",
+   "Service des Impôts des particuliers": "même site que impots.gouv.fr",
+   "Service-public.gouv.fr": "tendance différente (écart × 2.6)",
+   "Système d'information sur les armes (SIA)": "tendance différente (écart × 2.1)"
+  },
+  "resultat": {
+   "avant": 29,
+   "apres": 28,
+   "temoins_avant": 175,
+   "temoins_apres": 158,
+   "effet": 1.07,
+   "fourchette_hasard": [
+    0.53,
+    2.14
+   ],
+   "fourchette": [
+    0.46,
+    2.49
+   ],
+   "effet_visible": false,
+   "fausses_dates": {
+    "2024-12-25": 1.09,
+    "2024-11-27": 0.96,
+    "2024-10-30": 0.61,
+    "2024-10-02": 1.01,
+    "2024-09-04": 1.09,
+    "2024-08-07": 1.14,
+    "2024-07-10": 0.75,
+    "2024-06-12": 0.6,
+    "2024-05-15": 0.61,
+    "2024-04-17": 0.7,
+    "2024-03-20": 0.61,
+    "2024-02-21": 0.55,
+    "2024-01-24": 0.43,
+    "2023-12-27": 0.51,
+    "2023-11-29": 0.58,
+    "2023-11-01": 0.6,
+    "2023-10-04": 0.51,
+    "2023-09-06": 0.57,
+    "2023-08-09": 0.74,
+    "2023-07-12": 0.91
+   },
+   "meme_date_un_an_avant": 0.66,
+   "faux_services": {
+    "AGIRC-ARRCO": 1.58,
+    "ANEF": 0.74,
+    "CNAM": 1.01,
+    "CPAM": 1.73,
+    "Caisse régionale URSSAF": 0.54,
+    "Centre national CESU": 0.45,
+    "INPI - Institut National de la Propriété Industrielle": 0.89,
+    "MSA": 0.91,
+    "Maprim'renov": 0.32,
+    "Messervices.etudiant.gouv.fr": 2.33
+   },
+   "faux_services_aussi_forts": 9
+  },
+  "variantes": {
+   "13 semaines": {
+    "avant": 19,
+    "apres": 11,
+    "temoins_avant": 86,
+    "temoins_apres": 82,
+    "effet": 0.62,
+    "fourchette_hasard": [
+     0.28,
+     1.32
+    ],
+    "fourchette": [
+     0.16,
+     2.46
+    ],
+    "effet_visible": false,
+    "fausses_dates": {
+     "2025-03-26": 1.92,
+     "2025-02-26": 1.85,
+     "2025-01-29": 0.96,
+     "2025-01-01": 0.52,
+     "2024-12-04": 0.52,
+     "2024-11-06": 0.64,
+     "2024-10-09": 1.85,
+     "2024-09-11": 2.84,
+     "2024-08-14": 1.94,
+     "2024-07-17": 0.71,
+     "2024-06-19": 0.25,
+     "2024-05-22": 0.55,
+     "2024-04-24": 1.26,
+     "2024-03-27": 1.94,
+     "2024-02-28": 0.96,
+     "2024-01-31": 0.3,
+     "2024-01-03": 0.43,
+     "2023-12-06": 0.73,
+     "2023-11-08": 1.26,
+     "2023-10-11": 0.78,
+     "2023-09-13": 0.7,
+     "2023-08-16": 0.56,
+     "2023-07-19": 0.71,
+     "2023-06-21": 1.14,
+     "2023-05-24": 0.81,
+     "2023-04-26": 2.02
+    },
+    "meme_date_un_an_avant": 0.21,
+    "faux_services": {
+     "AGIRC-ARRCO": 1.56,
+     "ANEF": 0.85,
+     "CNAM": 0.57,
+     "CPAM": 1.28,
+     "Caisse régionale URSSAF": 0.31,
+     "Centre national CESU": 0.56,
+     "INPI - Institut National de la Propriété Industrielle": 0.85,
+     "MSA": 1.56,
+     "Maprim'renov": 0.66,
+     "Messervices.etudiant.gouv.fr": 3.08
+    },
+    "faux_services_aussi_forts": 4
+   },
+   "connexion, FranceConnect et compte": {
+    "avant": 40,
+    "apres": 35,
+    "temoins_avant": 470,
+    "temoins_apres": 399,
+    "effet": 1.03,
+    "fourchette_hasard": [
+     0.5,
+     2.18
+    ],
+    "fourchette": [
+     0.37,
+     2.85
+    ],
+    "effet_visible": false,
+    "fausses_dates": {
+     "2024-12-25": 1.17,
+     "2024-11-27": 1.12,
+     "2024-10-30": 0.7,
+     "2024-10-02": 0.7,
+     "2024-09-04": 0.81,
+     "2024-08-07": 0.84,
+     "2024-07-10": 0.66,
+     "2024-06-12": 0.56,
+     "2024-05-15": 0.57,
+     "2024-04-17": 0.74,
+     "2024-03-20": 0.69,
+     "2024-02-21": 0.61,
+     "2024-01-24": 0.42,
+     "2023-12-27": 0.43,
+     "2023-11-29": 0.46,
+     "2023-11-01": 0.43,
+     "2023-10-04": 0.36,
+     "2023-09-06": 0.45,
+     "2023-08-09": 0.53,
+     "2023-07-12": 0.85
+    },
+    "meme_date_un_an_avant": 0.65,
+    "faux_services": {
+     "AGIRC-ARRCO": 1.14,
+     "ANEF": 1.01,
+     "CNAM": 1.03,
+     "CPAM": 1.88,
+     "Caisse régionale URSSAF": 0.95,
+     "Centre national CESU": 0.83,
+     "INPI - Institut National de la Propriété Industrielle": 0.89,
+     "MSA": 0.74,
+     "Maprim'renov": 0.41,
+     "Messervices.etudiant.gouv.fr": 2.29
+    },
+    "faux_services_aussi_forts": 8
+   },
+   "sans les nouveaux boutons d'avis": {
+    "avant": 26,
+    "apres": 28,
+    "temoins_avant": 136,
+    "temoins_apres": 122,
+    "effet": 1.2,
+    "fourchette_hasard": [
+     0.62,
+     2.29
+    ],
+    "fourchette": [
+     0.5,
+     2.86
+    ],
+    "effet_visible": false,
+    "fausses_dates": {
+     "2024-12-25": 1.16,
+     "2024-11-27": 0.98,
+     "2024-10-30": 0.7,
+     "2024-10-02": 0.98,
+     "2024-09-04": 1.03,
+     "2024-08-07": 1.14,
+     "2024-07-10": 0.74,
+     "2024-06-12": 0.6,
+     "2024-05-15": 0.59,
+     "2024-04-17": 0.67,
+     "2024-03-20": 0.65,
+     "2024-02-21": 0.55,
+     "2024-01-24": 0.42,
+     "2023-12-27": 0.48,
+     "2023-11-29": 0.54,
+     "2023-11-01": 0.56,
+     "2023-10-04": 0.52,
+     "2023-09-06": 0.57,
+     "2023-08-09": 0.75,
+     "2023-07-12": 0.98
+    },
+    "meme_date_un_an_avant": 0.65,
+    "faux_services": {
+     "AGIRC-ARRCO": 1.61,
+     "ANEF": 1.11,
+     "CNAM": 0.84,
+     "CPAM": 1.74,
+     "Caisse régionale URSSAF": 0.42,
+     "Centre national CESU": 0.36,
+     "INPI - Institut National de la Propriété Industrielle": 1.12,
+     "MSA": 0.51,
+     "Maprim'renov": 0.3,
+     "Messervices.etudiant.gouv.fr": 2.7
+    },
+    "faux_services_aussi_forts": 7
+   },
+   "tous les commentaires": {
+    "avant": 651,
+    "apres": 184,
+    "temoins_avant": 2427,
+    "temoins_apres": 2282,
+    "effet": 0.3,
+    "fourchette_hasard": [
+     0.15,
+     1.09
+    ],
+    "fourchette": [
+     0.06,
+     1.51
+    ],
+    "effet_visible": false,
+    "fausses_dates": {
+     "2024-12-25": 1.78,
+     "2024-11-27": 1.21,
+     "2024-10-30": 0.36,
+     "2024-10-02": 0.31,
+     "2024-09-04": 0.38,
+     "2024-08-07": 0.45,
+     "2024-07-10": 0.46,
+     "2024-06-12": 0.46,
+     "2024-05-15": 1.95,
+     "2024-04-17": 3.15,
+     "2024-03-20": 2.32,
+     "2024-02-21": 2.04,
+     "2024-01-24": 1.42,
+     "2023-12-27": 1.18,
+     "2023-11-29": 0.75,
+     "2023-11-01": 0.28,
+     "2023-10-04": 0.2,
+     "2023-09-06": 0.26,
+     "2023-08-09": 0.28,
+     "2023-07-12": 0.47
+    },
+    "meme_date_un_an_avant": 0.46,
+    "faux_services": {
+     "AGIRC-ARRCO": 0.88,
+     "ANEF": 1.27,
+     "CNAM": 1.23,
+     "CPAM": 1.03,
+     "Caisse régionale URSSAF": 1.7,
+     "Centre national CESU": 0.85,
+     "INPI - Institut National de la Propriété Industrielle": 0.83,
+     "MSA": 0.81,
+     "Maprim'renov": 0.74,
+     "Messervices.etudiant.gouv.fr": 1.22
+    },
+    "faux_services_aussi_forts": 0
+   }
+  },
+  "apres_coup": {
+   "meme_saison_un_an_avant": {
+    "un_an_avant": 23,
+    "apres": 28,
+    "temoins_un_an_avant": 403,
+    "temoins_apres": 351,
+    "effet": 1.39,
+    "fausses_dates": {
+     "2024-12-25": 0.54,
+     "2024-11-27": 0.44,
+     "2024-10-30": 0.3,
+     "2024-10-02": 0.36,
+     "2024-09-04": 0.34,
+     "2024-08-07": 0.29,
+     "2024-07-10": 0.27,
+     "2024-06-12": 0.21,
+     "2024-05-15": 0.27,
+     "2024-04-17": 0.25,
+     "2024-03-20": 0.25,
+     "2024-02-21": 0.25,
+     "2024-01-24": 0.33
+    }
+   },
+   "temoins": 21,
+   "par_mois": {
+    "2023-02": 2,
+    "2023-03": 3,
+    "2023-04": 7,
+    "2023-05": 14,
+    "2023-06": 10,
+    "2023-07": 11,
+    "2023-08": 8,
+    "2023-09": 5,
+    "2023-10": 5,
+    "2023-11": 12,
+    "2023-12": 11,
+    "2024-01": 10,
+    "2024-02": 1,
+    "2024-03": 4,
+    "2024-04": 7,
+    "2024-05": 12,
+    "2024-06": 1,
+    "2024-07": 2,
+    "2024-08": 2,
+    "2024-09": 5,
+    "2024-10": 9,
+    "2024-11": 4,
+    "2024-12": 1,
+    "2025-01": 5,
+    "2025-02": 4,
+    "2025-03": 2,
+    "2025-04": 4,
+    "2025-05": 12,
+    "2025-06": 3,
+    "2025-07": 4,
+    "2025-08": 1,
+    "2025-09": 10,
+    "2025-10": 6,
+    "2025-11": 3,
+    "2025-12": 4
+   }
+  },
+  "commentaires_sur_un_code": {
+   "avant": 1,
+   "apres": 8
+  }
+ }
+}

@@ -2,7 +2,7 @@
 import numpy as np
 import pytest
 
-from impact import EXCLUS, SEMAINES, choisir_temoins, effet, evolution, fausses_dates, hasard, mesurer
+from impact import EXCLUS, SEMAINES, choisir_temoins, effet, evolution, fausses_dates, hasard, mesurer, meme_saison
 
 JOUR = 7 * 101   # même historique que la CAF
 FIN = 7 * 140
@@ -51,6 +51,15 @@ def test_les_temoins_sont_choisis_sans_voir_l_apres():
     for v in series.values():
         v[JOUR:] = 999
     assert choisir_temoins(series, "S", JOUR) == avis
+
+
+def test_la_meme_saison_enleve_un_pic_annuel():
+    """Un pic chaque année, juste avant la date : avant / après voit une fausse baisse, la même saison non."""
+    s, t = np.full(FIN, 1.0), np.full(FIN, 1.0)
+    for annee in (JOUR - 364, JOUR):
+        s[annee - 140:annee - 80] = 6
+    assert np.exp(effet(s, t, JOUR)) < 0.5
+    assert meme_saison(s, t, JOUR)["effet"] == 1
 
 
 def test_hors_des_donnees_refuse():
