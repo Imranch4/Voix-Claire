@@ -1,0 +1,282 @@
+{
+ "reference": "étiquettes automatiques, non lues par une personne",
+ "commentaires": 200,
+ "entrainement": 730,
+ "irritants_juges": [
+  "connexion",
+  "franceconnect",
+  "compte",
+  "site_indisponible",
+  "demarche_bloquee",
+  "ergonomie",
+  "rendez_vous",
+  "suivi",
+  "appareil"
+ ],
+ "trop_rares": [
+  "pieces_jointes"
+ ],
+ "methodes": {
+  "mots_cles": {
+   "f1_moyen": 0.452,
+   "intervalle_95": [
+    0.37,
+    0.53
+   ],
+   "accord_simple": 0.525,
+   "kappa": 0.442,
+   "numerique_ou_non": 0.72,
+   "par_irritant": {
+    "connexion": {
+     "precision": 0.68,
+     "rappel": 0.63,
+     "f1": 0.65,
+     "exemples": 27
+    },
+    "franceconnect": {
+     "precision": 0.71,
+     "rappel": 0.77,
+     "f1": 0.74,
+     "exemples": 22
+    },
+    "compte": {
+     "precision": 0.75,
+     "rappel": 0.6,
+     "f1": 0.67,
+     "exemples": 10
+    },
+    "site_indisponible": {
+     "precision": 0.58,
+     "rappel": 0.44,
+     "f1": 0.5,
+     "exemples": 16
+    },
+    "demarche_bloquee": {
+     "precision": 0.56,
+     "rappel": 0.45,
+     "f1": 0.5,
+     "exemples": 40
+    },
+    "ergonomie": {
+     "precision": 1.0,
+     "rappel": 0.13,
+     "f1": 0.24,
+     "exemples": 15
+    },
+    "rendez_vous": {
+     "precision": 0.4,
+     "rappel": 0.75,
+     "f1": 0.52,
+     "exemples": 8
+    },
+    "suivi": {
+     "precision": 0.0,
+     "rappel": 0.0,
+     "f1": 0.0,
+     "exemples": 9
+    },
+    "appareil": {
+     "precision": 1.0,
+     "rappel": 0.14,
+     "f1": 0.25,
+     "exemples": 7
+    }
+   }
+  },
+  "modele_classique": {
+   "f1_moyen": 0.501,
+   "intervalle_95": [
+    0.423,
+    0.56
+   ],
+   "accord_simple": 0.67,
+   "kappa": 0.614,
+   "numerique_ou_non": 0.91,
+   "par_irritant": {
+    "connexion": {
+     "precision": 0.79,
+     "rappel": 0.85,
+     "f1": 0.82,
+     "exemples": 27
+    },
+    "franceconnect": {
+     "precision": 0.71,
+     "rappel": 0.91,
+     "f1": 0.8,
+     "exemples": 22
+    },
+    "compte": {
+     "precision": 0.67,
+     "rappel": 0.4,
+     "f1": 0.5,
+     "exemples": 10
+    },
+    "site_indisponible": {
+     "precision": 0.64,
+     "rappel": 0.88,
+     "f1": 0.74,
+     "exemples": 16
+    },
+    "demarche_bloquee": {
+     "precision": 0.6,
+     "rappel": 0.65,
+     "f1": 0.63,
+     "exemples": 40
+    },
+    "ergonomie": {
+     "precision": 0.4,
+     "rappel": 0.27,
+     "f1": 0.32,
+     "exemples": 15
+    },
+    "rendez_vous": {
+     "precision": 0.67,
+     "rappel": 0.75,
+     "f1": 0.71,
+     "exemples": 8
+    },
+    "suivi": {
+     "precision": 0.0,
+     "rappel": 0.0,
+     "f1": 0.0,
+     "exemples": 9
+    },
+    "appareil": {
+     "precision": 0.0,
+     "rappel": 0.0,
+     "f1": 0.0,
+     "exemples": 7
+    }
+   }
+  },
+  "ia_groq": {
+   "f1_moyen": 0.748,
+   "intervalle_95": [
+    0.66,
+    0.81
+   ],
+   "accord_simple": 0.755,
+   "kappa": 0.718,
+   "numerique_ou_non": 0.915,
+   "par_irritant": {
+    "connexion": {
+     "precision": 0.96,
+     "rappel": 0.85,
+     "f1": 0.9,
+     "exemples": 27
+    },
+    "franceconnect": {
+     "precision": 0.91,
+     "rappel": 0.95,
+     "f1": 0.93,
+     "exemples": 22
+    },
+    "compte": {
+     "precision": 0.71,
+     "rappel": 0.5,
+     "f1": 0.59,
+     "exemples": 10
+    },
+    "site_indisponible": {
+     "precision": 0.74,
+     "rappel": 0.88,
+     "f1": 0.8,
+     "exemples": 16
+    },
+    "demarche_bloquee": {
+     "precision": 0.59,
+     "rappel": 0.82,
+     "f1": 0.69,
+     "exemples": 40
+    },
+    "ergonomie": {
+     "precision": 0.75,
+     "rappel": 0.6,
+     "f1": 0.67,
+     "exemples": 15
+    },
+    "rendez_vous": {
+     "precision": 0.89,
+     "rappel": 1.0,
+     "f1": 0.94,
+     "exemples": 8
+    },
+    "suivi": {
+     "precision": 0.44,
+     "rappel": 0.44,
+     "f1": 0.44,
+     "exemples": 9
+    },
+    "appareil": {
+     "precision": 0.83,
+     "rappel": 0.71,
+     "f1": 0.77,
+     "exemples": 7
+    }
+   }
+  }
+ },
+ "accord_entre_methodes_kappa": {
+  "mots_cles / modele_classique": 0.451,
+  "mots_cles / ia_groq": 0.446,
+  "modele_classique / ia_groq": 0.539
+ },
+ "repartition": {
+  "reference": {
+   "connexion": 27,
+   "franceconnect": 22,
+   "compte": 10,
+   "site_indisponible": 16,
+   "demarche_bloquee": 40,
+   "pieces_jointes": 3,
+   "ergonomie": 15,
+   "rendez_vous": 8,
+   "suivi": 9,
+   "appareil": 7,
+   "hors_numerique": 41,
+   "autre_numerique": 2
+  },
+  "mots_cles": {
+   "connexion": 25,
+   "franceconnect": 24,
+   "compte": 8,
+   "site_indisponible": 12,
+   "demarche_bloquee": 32,
+   "pieces_jointes": 6,
+   "ergonomie": 2,
+   "rendez_vous": 15,
+   "suivi": 2,
+   "appareil": 1,
+   "hors_numerique": 73,
+   "autre_numerique": 0
+  },
+  "modele_classique": {
+   "connexion": 29,
+   "franceconnect": 28,
+   "compte": 6,
+   "site_indisponible": 22,
+   "demarche_bloquee": 43,
+   "pieces_jointes": 3,
+   "ergonomie": 10,
+   "rendez_vous": 9,
+   "suivi": 1,
+   "appareil": 0,
+   "hors_numerique": 49,
+   "autre_numerique": 0
+  },
+  "ia_groq": {
+   "connexion": 24,
+   "franceconnect": 23,
+   "compte": 7,
+   "site_indisponible": 19,
+   "demarche_bloquee": 56,
+   "pieces_jointes": 7,
+   "ergonomie": 12,
+   "rendez_vous": 9,
+   "suivi": 9,
+   "appareil": 6,
+   "hors_numerique": 26,
+   "autre_numerique": 2
+  }
+ }
+}

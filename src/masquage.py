@@ -56,6 +56,7 @@ ADRESSE = re.compile(rf"(?i)\b\d{{1,4}}\s?(?:bis|ter|b)?\s?,?\s+{VOIE}\s+[^\n,.;
 CIVILITE = re.compile(rf"\b(M\.|Mr\.?|Mme\.?|MME|MR|Mlle|Monsieur|Madame|MONSIEUR|MADAME|Maître|Docteur|Dr\.?)[ ]({NOM_PROPRE}(?:[ ]{NOM_PROPRE}){{0,2}})")
 APPELLE = re.compile(rf"((?i:je m['’ ]appelle|je me nomme|je soussign[ée]+e?,?|je me pr[ée]sente,?|m['’]appelant|pr[ée]nomm[ée]+e?|nomm[ée]+e?)\s+)"
                      rf"((?:(?:M\.|Mme|Monsieur|Madame)\s)?{NOM_PROPRE}(?:[ ]{NOM_PROPRE}){{0,3}})")
+NOM_EST = re.compile(rf"((?i:\b(?:pr[ée]noms?|nom de famille|nom de jeune fille|mon nom)\b(?:\s+[a-zà-ÿ]+){{0,3}}?\s*(?:est|:|=)\s*)[«\"“ ]*)({NOM_PROPRE}(?:[ ]{NOM_PROPRE}){{0,3}})")
 PROCHE = re.compile(rf"((?i:fils|fille|mari|époux|épouse|femme|père|mère|frère|sœur|soeur|enfant|bébé|conjointe?|compagne|compagnon)[ ,:]{{1,2}})({NOM_PROPRE})")
 SIGNATURE = re.compile(rf"((?i:cordialement|salutations|sincèrement|respectueusement|d['’]avance|remerciements)[\s,.!;:-]+)"
                        rf"([{LETTRE}][{LETTRE}'’.-]*(?:[ ][{LETTRE}][{LETTRE}'’.-]*){{0,2}})(?=\s*[.,!]?\s*(?:$|\n|\[|\d))")
@@ -139,6 +140,7 @@ def masquer(texte: str | None, pseudonyme: str | None = None) -> str:
     t = NUM_INDICE.sub(_num_indice, t)
     t = CODE_LONG.sub("[NUMERO]", t)
     t = APPELLE.sub(_garder_mots, t)
+    t = NOM_EST.sub(_garder_mots, t)
     t = CIVILITE.sub(_garder_mots, t)
     t = PROCHE.sub(lambda m: m.group(1) + "[NOM]" if _nu(m.group(2)) in PRENOMS - MOTS else m.group(0), t)
     t = SIGNATURE.sub(_garder_mots, t)

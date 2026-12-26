@@ -1,0 +1,75 @@
+{
+ "commentaires": 730,
+ "effectifs": {
+  "demarche_bloquee": 173,
+  "hors_numerique": 136,
+  "franceconnect": 71,
+  "connexion": 63,
+  "rendez_vous": 58,
+  "site_indisponible": 57,
+  "ergonomie": 51,
+  "suivi": 31,
+  "compte": 29,
+  "pieces_jointes": 28,
+  "autre_numerique": 21,
+  "appareil": 12
+ },
+ "essais": [
+  {
+   "avec_sens": true,
+   "c": 1.0,
+   "avec_lettres": true,
+   "accord_simple": 0.627,
+   "f1_moyen": 0.557
+  },
+  {
+   "avec_sens": true,
+   "c": 10.0,
+   "avec_lettres": true,
+   "accord_simple": 0.626,
+   "f1_moyen": 0.542
+  },
+  {
+   "avec_sens": false,
+   "c": 1.0,
+   "avec_lettres": true,
+   "accord_simple": 0.61,
+   "f1_moyen": 0.535
+  },
+  {
+   "avec_sens": true,
+   "c": 1.0,
+   "avec_lettres": false,
+   "accord_simple": 0.6,
+   "f1_moyen": 0.529
+  },
+  {
+   "avec_sens": false,
+   "c": 1.0,
+   "avec_lettres": false,
+   "accord_simple": 0.597,
+   "f1_moyen": 0.507
+  },
+  {
+   "avec_sens": true,
+   "c": 10.0,
+   "avec_lettres": false,
+   "accord_simple": 0.607,
+   "f1_moyen": 0.504
+  },
+  {
+   "avec_sens": false,
+   "c": 10.0,
+   "avec_lettres": true,
+   "accord_simple": 0.597,
+   "f1_moyen": 0.491
+  },
+  {
+   "avec_sens": false,
+   "c": 10.0,
+   "avec_lettres": false,
+   "accord_simple": 0.6,
+   "f1_moyen": 0.485
+  }
+ ]
+}

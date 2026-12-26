@@ -1,0 +1,20 @@
+{
+ "methode": "modele_classique",
+ "appris_sur": 730,
+ "commentaires": 84972,
+ "probabilite_mediane": 0.21,
+ "repartition": {
+  "hors_numerique": 33521,
+  "demarche_bloquee": 17767,
+  "ergonomie": 7456,
+  "franceconnect": 5960,
+  "connexion": 4726,
+  "rendez_vous": 4697,
+  "site_indisponible": 4541,
+  "pieces_jointes": 1911,
+  "suivi": 1775,
+  "compte": 1629,
+  "autre_numerique": 644,
+  "appareil": 345
+ }
+}

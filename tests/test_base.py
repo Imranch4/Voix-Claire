@@ -83,3 +83,13 @@ def test_agent_ne_peut_rien_d_autre(agent, requete, sans_garde_fou):
         agent.execute(requete)
     if sans_garde_fou:
         assert isinstance(erreur.value, psycopg.errors.InsufficientPrivilege)
+
+
+def test_chaque_commentaire_est_classe_une_fois(base):
+    assert un(base, """select count(*) from propre.commentaire c
+        join analyses.classement k on k.commentaire_id = c.id""") == 84_972
+    assert un(base, "select count(*) from analyses.classement") == 84_972
+
+
+def test_l_agent_lit_le_classement(agent):
+    assert un(agent, "select count(distinct irritant) from analyses.classement") <= 12

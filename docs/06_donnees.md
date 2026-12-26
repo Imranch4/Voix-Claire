@@ -25,7 +25,7 @@ Le site officiel modère déjà les textes, mais des données personnelles reste
 
 | Étiquette | Commentaires concernés | Réponses concernées |
 |---|---|---|
-| `[NOM]` | 1 499 | 32 764 |
+| `[NOM]` | 1 505 | 32 764 |
 | `[TELEPHONE]` | 703 | 9 667 |
 | `[EMAIL]` | 513 | 4 457 |
 | `[NUMERO]` (dossier, sécurité sociale, référence) | 374 | 1 184 |
@@ -34,7 +34,7 @@ Le site officiel modère déjà les textes, mais des données personnelles reste
 | `[PLAQUE]` | 7 | 17 |
 | `[IBAN]` | 0 | 1 |
 
-En tout, **3 052 commentaires (3,6 %)** contiennent au moins un masque. Dans les réponses,
+En tout, **3 058 commentaires (3,6 %)** contiennent au moins un masque. Dans les réponses,
 beaucoup de noms sont des pseudonymes (« Bonjour Alex75 ») ou des signatures d'agents, et
 beaucoup de numéros sont ceux des services.
 
@@ -62,8 +62,10 @@ une IA en ligne *pour les masquer* reviendrait à envoyer des textes non masqué
 - **Un nom peut encore passer** : prénom rare ou étranger absent de la liste, nom écrit en
   minuscules, nom de famille seul. En cherchant ce qui restait, on en a vu quelques-uns.
 - **Un mot peut être masqué à tort** : un numéro de loi, ou une personne connue.
-- Le vrai contrôle sera fait à la main sur les 200 commentaires de l'étape 7 (cible : 0
-  donnée personnelle d'usager visible).
+- Une vraie fuite a été trouvée à l'étape 7 : un prénom rare, absent de la liste, après
+  « mon prénom véritable est ». Une règle a été ajoutée. La relecture à la main des 200
+  commentaires, prévue au départ, n'a pas été faite : « 0 donnée personnelle visible » n'est
+  donc **pas prouvé**.
 
 ## 3. Ce que l'on a retiré
 
@@ -86,6 +88,6 @@ Une requête est aussi arrêtée après 10 secondes.
 
 ## 5. Les tests
 
-**68 tests** : 38 sur le masquage (avec des exemples **inventés**, jamais de vrais textes)
+**69 tests** : 39 sur le masquage (avec des exemples **inventés**, jamais de vrais textes)
 et 30 sur la base. GitHub Actions les lance à chaque pull request, après avoir tout
 reconstruit depuis zéro, et vérifie que les totaux de cette page sont identiques.

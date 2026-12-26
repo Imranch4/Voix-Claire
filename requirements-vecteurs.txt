@@ -1,0 +1,5 @@
+# Seulement pour src/vecteurs.py (gros téléchargement) :
+#   pip install -r requirements-vecteurs.txt --extra-index-url https://download.pytorch.org/whl/cpu
+-r requirements.txt
+torch==2.16.0
+sentence-transformers==6.3.0
