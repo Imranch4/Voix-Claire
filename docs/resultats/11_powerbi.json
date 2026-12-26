@@ -1,0 +1,111 @@
+{
+ "identiques": 15,
+ "total": 15,
+ "chiffres": [
+  {
+   "page": "Irritants",
+   "chiffre": "Commentaires publiés, total",
+   "sql": 84972.0,
+   "power_bi": 84972.0,
+   "identiques": true
+  },
+  {
+   "page": "Irritants",
+   "chiffre": "Commentaires numériques, 2025",
+   "sql": 14791.0,
+   "power_bi": 14791.0,
+   "identiques": true
+  },
+  {
+   "page": "Irritants",
+   "chiffre": "Commentaires « Connexion » de France Titres",
+   "sql": 462.0,
+   "power_bi": 462.0,
+   "identiques": true
+  },
+  {
+   "page": "Irritants",
+   "chiffre": "Semaine du 22 janvier 2024, INSEE, connexion",
+   "sql": 34.0,
+   "power_bi": 34.0,
+   "identiques": true
+  },
+  {
+   "page": "Irritants",
+   "chiffre": "Part « Démarche bloquée », 2026",
+   "sql": 0.2166895441851659,
+   "power_bi": 0.2166895441851659,
+   "identiques": true
+  },
+  {
+   "page": "Irritants",
+   "chiffre": "Alertes levées, total",
+   "sql": 117.0,
+   "power_bi": 117.0,
+   "identiques": true
+  },
+  {
+   "page": "Irritants",
+   "chiffre": "Alertes « Rendez-vous en ligne », 2024",
+   "sql": 4.0,
+   "power_bi": 4.0,
+   "identiques": true
+  },
+  {
+   "page": "Irritants",
+   "chiffre": "Part de fausses alertes, total",
+   "sql": 0.3130434782608696,
+   "power_bi": 0.3130434782608696,
+   "identiques": true
+  },
+  {
+   "page": "Irritants",
+   "chiffre": "Fausses alertes au test 2025-2026",
+   "sql": 0.3492063492063492,
+   "power_bi": 0.3492063492063492,
+   "identiques": true
+  },
+  {
+   "page": "Enquête",
+   "chiffre": "Enquêtes menées",
+   "sql": 7.0,
+   "power_bi": 7.0,
+   "identiques": true
+  },
+  {
+   "page": "Enquête",
+   "chiffre": "Pourquoi prouvés",
+   "sql": 9.0,
+   "power_bi": 9.0,
+   "identiques": true
+  },
+  {
+   "page": "Enquête",
+   "chiffre": "Jetons par enquête",
+   "sql": 11397.714285714286,
+   "power_bi": 11397.714285714286,
+   "identiques": true
+  },
+  {
+   "page": "Impact",
+   "chiffre": "Connexion à la CAF, écrits en juillet 2024",
+   "sql": 28.0,
+   "power_bi": 28.0,
+   "identiques": true
+  },
+  {
+   "page": "Impact",
+   "chiffre": "Effet estimé, CAF",
+   "sql": 1.08,
+   "power_bi": 1.08,
+   "identiques": true
+  },
+  {
+   "page": "Impact",
+   "chiffre": "Haut de la fourchette, impots.gouv.fr",
+   "sql": 2.49,
+   "power_bi": 2.49,
+   "identiques": true
+  }
+ ]
+}
