@@ -34,7 +34,7 @@ Les numéros commencent à 5, car GitHub numérote ensemble les issues et les pu
 
 | Tâche | Pourquoi une machine ne peut pas la faire |
 |---|---|
-| #18 Classer 200 commentaires à la main | c'est la référence qui sert à noter les modèles |
+| #18 Classer 200 commentaires à la main (**non fait**, voir [étape 7](07_classement.md)) | c'est la référence qui sert à noter les modèles |
 | #36 Noter 20 enquêtes | une IA ne doit pas se noter elle-même |
 | #44 Rendre le dépôt public | la décision engage son auteur |
 

@@ -3,3 +3,5 @@ pgvector==0.5.1
 psycopg[binary]==3.3.11
 pytest==9.2.0
 python-dotenv==1.2.4
+httpx2==2.18.2
+scikit-learn==1.10.0

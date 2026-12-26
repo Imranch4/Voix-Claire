@@ -19,6 +19,7 @@ from masquage import masquer
     ("né le 12/03/1980 à Lyon", "né le [DATE] à Lyon"),
     ("née le 3 mai 1980", "née le [DATE]"),
     ("Je m'appelle Jeanne Durand et je", "Je m'appelle [NOM] et je"),
+    ("mon prénom véritable est Zorgluba et", "mon prénom véritable est [NOM] et"),
     ("Mme Durand m'a dit", "Mme [NOM] m'a dit"),
     ("Cordialement, Zorglub Durand", "Cordialement, [NOM]"),
     ("Cordialement\nJeanne", "Cordialement\n[NOM]"),

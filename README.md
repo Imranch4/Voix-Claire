@@ -23,6 +23,10 @@ Deux limites à garder en tête :
 - Ce sont des **usagers de services publics**, pas des salariés qui jugent leur informatique. Ces données servent d'équivalent public d'une enquête de satisfaction IT.
 - Les personnes qui publient un avis **ne représentent pas tous les usagers**. Les résultats se lisent donc « X % des commentaires publiés », jamais « X % des usagers ».
 
+## Limite du classement
+
+Les 200 étiquettes qui servent à comparer les méthodes viennent d'un **outil automatique**, pas d'une lecture humaine. Les notes mesurent donc un accord entre méthodes automatiques. La cible fixée au départ (F1 ≥ 0,70) est **non vérifiée**. Détails : [étape 7](docs/07_classement.md).
+
 ## Documentation
 
 - [Étape 1 : le besoin](docs/01_besoin.md)
@@ -31,6 +35,7 @@ Deux limites à garder en tête :
 - [Étape 4 : l'architecture et le choix du modèle d'IA](docs/04_architecture.md)
 - [Étape 5 : l'organisation](docs/05_organisation.md)
 - [Étape 6 : les données et le masquage](docs/06_donnees.md)
+- [Étape 7 : le classement](docs/07_classement.md)
 
 ## Lien avec Flux Clair
 
