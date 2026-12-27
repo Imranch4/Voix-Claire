@@ -10,6 +10,12 @@
 
 The agent suggests a **probable** cause. Only a check in the field (Gemba) can confirm it.
 
+## Demo
+
+▶️ **[90-second video, no sound, in French](docs/captures/demo_90s.mp4)**
+
+![Investigation page](docs/captures/2_enquete.png)
+
 ## Results
 
 | Question | Target | Result | Met? |

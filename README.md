@@ -23,6 +23,16 @@ flowchart LR
     C --> J[Power BI]
 ```
 
+## Démonstration
+
+▶️ **[Vidéo de 90 secondes, sans son](docs/captures/demo_90s.mp4)**
+
+![Page Irritants et alertes](docs/captures/1_irritants_alertes.png)
+![Page Enquête](docs/captures/2_enquete.png)
+![Page Impact](docs/captures/3_impact.png)
+
+Le rapport n'est pas publié en ligne : la publication demande une licence Power BI payante.
+
 ## Résultats
 
 | Question | Cible | Résultat | Atteinte ? |
