@@ -3,7 +3,8 @@
     python src/noter_enquetes.py            ouvre la page (visible sur ce PC seulement)
     python src/noter_enquetes.py --bilan    calcule le résultat
 
-Chaque réponse est enregistrée tout de suite : on peut s'arrêter et reprendre. Le temps passé est noté aussi.
+Chaque réponse est enregistrée tout de suite : on peut s'arrêter et reprendre.
+Le champ « secondes » est le temps entre deux clics, pas le temps de lecture.
 """
 import datetime
 import json
@@ -12,7 +13,6 @@ import sys
 import webbrowser
 from collections import Counter
 from http.server import BaseHTTPRequestHandler, HTTPServer
-from statistics import median
 
 from campagne import TIRAGE, faites
 from config import connexion
@@ -22,6 +22,7 @@ NOTES = RACINE / "docs" / "resultats" / "11_notes.json"
 BILAN = RACINE / "docs" / "resultats" / "11_bilan.json"
 AVIS = {"juste": "Juste", "faux": "Pas juste", "doute": "Je ne sais pas"}
 CIBLE = 0.80
+METHODE = "Une seule personne, auteur du projet : toutes les preuves lues, avis notés sur papier, puis saisis dans la page."
 PORT = 8766
 HOTE = f"127.0.0.1:{PORT}"
 
@@ -93,7 +94,7 @@ def bilan(ids: list[str], notes: dict) -> dict:
     part = n["juste"] / len(jugees) if jugees else None
     return {"preuves": len(ids), "jugees": len(jugees), **{k: n[k] for k in AVIS}, "part_juste": part and round(part, 3),
             "cible": CIBLE, "cible_atteinte": part >= CIBLE if jugees and len(jugees) == len(ids) else None,
-            "secondes_medianes_par_preuve": median(x["secondes"] for x in jugees) if jugees else None}
+            "methode": METHODE}
 
 
 def main() -> None:

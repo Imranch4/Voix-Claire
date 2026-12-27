@@ -1,0 +1,13 @@
+{
+ "enquetes": 20,
+ "prevues": 20,
+ "preuves": 15,
+ "jugees": 15,
+ "juste": 15,
+ "faux": 0,
+ "doute": 0,
+ "part_juste": 1.0,
+ "cible": 0.8,
+ "cible_atteinte": true,
+ "methode": "Une seule personne, auteur du projet : toutes les preuves lues, avis notés sur papier, puis saisis dans la page."
+}

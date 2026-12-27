@@ -79,7 +79,7 @@ réussite** : l'étape 11 en jugera 20, à la main.
 | Fin | arrêt : preuve manquante | arrêt : preuve manquante |
 | Cause | non établie | non établie |
 
-Contrôle refait après coup, sans IA ([détail](resultats/09_enquetes.json)) :
+Contrôle refait après coup, sans IA, sur ces 2 enquêtes (le [fichier](resultats/09_enquetes.json) contient maintenant aussi les 20 de [l'étape 11](11_evaluation.md)) :
 
 | Mesure | Résultat |
 |---|---|
