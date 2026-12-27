@@ -40,3 +40,12 @@ def test_texte_des_preuves():
 def test_le_resultat_officiel_de_l_impact_est_en_premier():
     lignes = lignes_impact(json.loads((RACINE / "docs" / "resultats" / "10_impact.json").read_text(encoding="utf-8")))
     assert len(lignes) == 10 and [x[2] for x in lignes if x[3] == 0] == ["Règle prévue (résultat officiel)"] * 2
+
+
+def test_genre_des_citations_refusees():
+    from outils.analyser_refus import genre
+    texte = "Écran blanc du site\nImpossible de valider mon dossier depuis lundi matin."
+    assert genre("Impossible de valider mon dossier", texte) == "mot_pour_mot"
+    assert genre("impossible de valider mon dossier", texte) == "forme_seulement"
+    assert genre("Écran blanc du site... depuis lundi matin", texte) == "morceaux_colles"
+    assert genre("Le serveur est tombé", texte) == "texte_different"
