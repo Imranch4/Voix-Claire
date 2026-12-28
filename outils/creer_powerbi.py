@@ -14,7 +14,7 @@ RAPPORT, MODELE = DOSSIER / f"{NOM}.Report", DOSSIER / f"{NOM}.SemanticModel"
 SCHEMAS = "https://developer.microsoft.com/json-schemas/fabric"
 THEME = "Fluent2-CY26SU12"
 SERVEUR, BASE = "127.0.0.1:5434", "voix_claire"
-NOTE = "Commentaires publiés sur Services Publics+ (Licence Ouverte 2.0), pas tous les usagers. Projet personnel, sans lien avec Framatome."
+NOTE = "Commentaires publiés sur Services Publics+ (Licence Ouverte 2.0), pas tous les usagers. Projet personnel, sans lien officiel avec Services Publics+."
 
 
 def identifiant(*morceaux: str) -> str:
