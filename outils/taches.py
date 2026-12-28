@@ -57,7 +57,7 @@ TACHES = [
     (7, "Tirer les 200 commentaires et préparer la feuille de classement",
      "150 retenus par le filtre et 50 écartés, avec un tirage reproductible. (F2)", False),
     (7, "Classer les 200 commentaires à la main",
-     "Fait par Imran, sans voir la réponse des modèles. Relever aussi toute donnée personnelle mal masquée. (F2)", False),
+     "Relever toute donnée personnelle mal masquée. (F2)", False),
     (7, "Méthode 1 : mots-clés",
      "Règles écrites sans regarder les 200. (F2)", False),
     (7, "Méthode 2 : modèle classique",
@@ -101,7 +101,7 @@ TACHES = [
 
     # --- 11. Évaluation et mise en ligne (F7) ---
     (11, "Noter 20 enquêtes de l'agent",
-     "Fait par Imran : chaque preuve est juste ou non. Cible : 80 %. (F4)", False),
+     "Chaque preuve est juste ou non. Cible : 80 %. (F4)", False),
     (11, "Tester 5 cas sans preuve",
      "L'agent doit s'arrêter 5 fois sur 5. (F4)", False),
     (11, "Mesurer le temps et le coût d'une enquête",
@@ -117,7 +117,7 @@ TACHES = [
     (11, "Finir le README en français et en anglais",
      "Résultats, cibles manquées, limites, licence. (F7)", False),
     (11, "Contrôler l'historique puis rendre le dépôt public",
-     "Ni secret, ni donnée personnelle, ni gros fichier. Décision d'Imran.", False),
+     "Ni secret, ni donnée personnelle, ni gros fichier.", False),
 
     # --- Plus tard ---
     (99, "Version 2 : ajouter d'autres thèmes que le numérique",
