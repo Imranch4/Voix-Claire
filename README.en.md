@@ -46,7 +46,7 @@ Python, PostgreSQL with pgvector, scikit-learn, LangGraph, Groq (free tier), Lan
 
 ## Disclaimer
 
-Personal learning project, built for a portfolio. It has **no official link** with Framatome or Services Publics+. Trademarks belong to their owners.
+Personal project. It has **no official link** with Services Publics+. Trademarks belong to their owners.
 
 ## License
 

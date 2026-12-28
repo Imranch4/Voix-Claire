@@ -105,7 +105,7 @@ Voix Claire est le deuxième volet de [Flux Clair](https://github.com/Imranch4/F
 
 ## Avertissement
 
-Projet personnel d'apprentissage, réalisé pour un portfolio. Il n'a **aucun lien officiel** avec Framatome ni avec Services Publics+. Les noms de marques appartiennent à leurs propriétaires.
+Projet personnel. Il n'a **aucun lien officiel** avec Services Publics+. Les noms de marques appartiennent à leurs propriétaires.
 
 ## Licence
 
