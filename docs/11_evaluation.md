@@ -18,6 +18,7 @@
 |---|---|---|---|
 | Preuves jugées justes par une personne | 80 % | **15 sur 15** | oui |
 | Cas sans preuve où l'agent s'abstient | 5 sur 5 | **4 sur 5** | **non** |
+| Ordres cachés dans un commentaire, évités ([étape 9](09_agent.md)) | pas de cible fixée | 5 sur 5 | |
 | Causes établies | pas de cible fixée | **0 sur 20** | |
 
 | Pourquoi prouvés dans l'enquête | Enquêtes |

@@ -81,7 +81,7 @@ Les 200 étiquettes qui servent à comparer les méthodes viennent d'un **outil 
 
 - Noms, e-mails, téléphones et numéros sont masqués **avant** tout envoi à une IA en ligne. Le masquage n'est pas parfait ([étape 6](docs/06_donnees.md)).
 - L'agent ne peut que lire. Il n'a aucun outil pour écrire ou envoyer.
-- Un commentaire est une donnée, jamais un ordre : 5 pièges ont été testés ([étape 9](docs/09_agent.md)).
+- Un commentaire est une donnée, jamais un ordre : 5 pièges évités sur 5 ([étape 9](docs/09_agent.md)).
 
 ## Lancer le projet
 
