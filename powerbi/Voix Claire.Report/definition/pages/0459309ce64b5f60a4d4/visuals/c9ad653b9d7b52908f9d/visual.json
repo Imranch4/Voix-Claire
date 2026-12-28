@@ -1,0 +1,46 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "c9ad653b9d7b52908f9d",
+  "position": {
+    "x": 20,
+    "y": 990,
+    "z": 10000,
+    "height": 85,
+    "width": 1880,
+    "tabOrder": 10000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "26 semaines avant et après (13 pour une variante), comparées à des services dont la connexion n'a pas changé. Le but du code est la sécurité, pas de réduire les plaintes.",
+                    "textStyle": {
+                      "fontSize": "12pt"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Commentaires publiés sur Services Publics+ (Licence Ouverte 2.0), pas tous les usagers. Projet personnel, sans lien avec Framatome.",
+                    "textStyle": {
+                      "fontSize": "12pt"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "c620bce2af545f46baac",
+  "position": {
+    "x": 1100,
+    "y": 80,
+    "z": 6000,
+    "height": 115,
+    "width": 348,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Impact"
+                    }
+                  },
+                  "Property": "Variation avant / après sans témoin"
+                }
+              },
+              "queryRef": "Impact.Variation avant / après sans témoin",
+              "nativeQueryRef": "Variation avant / après sans témoin"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,104 @@
+table Alertes
+	lineageTag: 6deaffed-4d36-52dc-87ee-8673eeb543fd
+
+	/// Au moins 10 commentaires dans la semaine, et 2 fois la moyenne des 8 semaines d'avant.
+	measure 'Alertes levées' = COUNTROWS ( Alertes )
+		formatString: #,0
+		lineageTag: e399d8e7-b984-53d8-8c99-3186dbe9e573
+
+	/// Aucun pic dans les 8 semaines.
+	measure 'Fausses alertes' = CALCULATE ( [Alertes levées], KEEPFILTERS ( Alertes[verdict] = "fausse alerte" ) )
+		formatString: #,0
+		lineageTag: af558f77-64f2-5805-aa0d-54b4895badf4
+
+	/// Parmi les alertes qu'on peut déjà juger.
+	measure 'Part de fausses alertes' = DIVIDE ( [Fausses alertes], CALCULATE ( [Alertes levées], KEEPFILTERS ( Alertes[verdict] <> "trop récent" ) ) )
+		formatString: 0.0 %;-0.0 %;0.0 %
+		lineageTag: e0071c3e-bc6b-53b6-8c50-e1b8b989ee24
+
+	/// Le chiffre honnête : la règle a été choisie sur 2023-2024. Cible : 33,3 % au plus.
+	measure 'Fausses alertes au test 2025-2026' = CALCULATE ( [Part de fausses alertes], Dates[jour] >= DATE ( 2025, 1, 6 ) )
+		formatString: 0.0 %;-0.0 %;0.0 %
+		lineageTag: 5294cbb8-a4e0-59ce-bcb6-41159ce3ba19
+
+	column alerte_id
+		dataType: int64
+		isKey
+		formatString: 0
+		lineageTag: cad77002-0030-5a0d-9ebd-dc5724a38ae4
+		summarizeBy: none
+		sourceColumn: alerte_id
+
+		annotation SummarizationSetBy = User
+
+	column service
+		dataType: string
+		lineageTag: 0f5028ee-c2fd-5dd7-9a33-9e2ea966a9af
+		summarizeBy: none
+		sourceColumn: service
+
+		annotation SummarizationSetBy = User
+
+	column irritant
+		dataType: string
+		lineageTag: f5fcd3ed-1f7b-5b4f-aedd-a5b34259b40b
+		summarizeBy: none
+		sourceColumn: irritant
+
+		annotation SummarizationSetBy = User
+
+	column semaine
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 5f86e3ea-8166-589c-a594-616c5785b90e
+		summarizeBy: none
+		sourceColumn: semaine
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column nombre
+		dataType: int64
+		formatString: 0
+		lineageTag: 8e0f73ad-aaf4-5705-9402-ca9ae980983b
+		summarizeBy: none
+		sourceColumn: nombre
+
+		annotation SummarizationSetBy = User
+
+	column habituel
+		dataType: double
+		formatString: 0.00
+		lineageTag: 01aaf186-e461-5611-a2fd-2a6add1e9ad1
+		summarizeBy: none
+		sourceColumn: habituel
+
+		annotation SummarizationSetBy = User
+
+	column nouveau_bouton
+		dataType: string
+		lineageTag: dc04895f-562f-50de-80be-3b451af081e1
+		summarizeBy: none
+		sourceColumn: nouveau_bouton
+
+		annotation SummarizationSetBy = User
+
+	column verdict
+		dataType: string
+		lineageTag: 342ce5d9-814d-5329-9d98-5a67a263b306
+		summarizeBy: none
+		sourceColumn: verdict
+
+		annotation SummarizationSetBy = User
+
+	partition 'rapport alerte' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("127.0.0.1:5434", "voix_claire"),
+				    Lignes = Source{[Schema="rapport",Item="alerte"]}[Data]
+				in
+				    Lignes
+
+	annotation PBI_ResultType = Table

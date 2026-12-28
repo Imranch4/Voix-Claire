@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "e81a75c622d857118073",
+  "position": {
+    "x": 560,
+    "y": 80,
+    "z": 3000,
+    "height": 115,
+    "width": 326,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Enquêtes"
+                    }
+                  },
+                  "Property": "Pourquoi prouvés"
+                }
+              },
+              "queryRef": "Enquêtes.Pourquoi prouvés",
+              "nativeQueryRef": "Pourquoi prouvés"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

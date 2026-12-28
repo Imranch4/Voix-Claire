@@ -1,0 +1,38 @@
+table Irritants
+	lineageTag: e1efa1b9-7760-5139-9cfa-f8ce5e8205fe
+
+	column irritant
+		dataType: string
+		isKey
+		lineageTag: 9aaaac59-2669-5aca-9e85-2187b2cc64b5
+		summarizeBy: none
+		sourceColumn: irritant
+
+		annotation SummarizationSetBy = User
+
+	column libelle
+		dataType: string
+		lineageTag: d7f36436-9ade-59d4-9cb3-de04376da23d
+		summarizeBy: none
+		sourceColumn: libelle
+
+		annotation SummarizationSetBy = User
+
+	column suivi_par_l_alerte
+		dataType: boolean
+		lineageTag: f95aec4f-deb6-5b1a-9ff4-f0dad32ef07f
+		summarizeBy: none
+		sourceColumn: suivi_par_l_alerte
+
+		annotation SummarizationSetBy = User
+
+	partition 'rapport irritant' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("127.0.0.1:5434", "voix_claire"),
+				    Lignes = Source{[Schema="rapport",Item="irritant"]}[Data]
+				in
+				    Lignes
+
+	annotation PBI_ResultType = Table

@@ -1,0 +1,23 @@
+{
+ "enquetes": 20,
+ "causes_proposees": 0,
+ "enquetes_par_nombre_de_pourquoi": {
+  "0": 9,
+  "1": 7,
+  "2": 4
+ },
+ "appels_medians": 4.5,
+ "jetons_medians": 7846.5,
+ "secondes_medianes_attente_comprise": 93.7,
+ "secondes_medianes_des_enquetes_de_moins_de_5_minutes": 41.6,
+ "enquetes_de_moins_de_5_minutes": 14,
+ "citations": 211,
+ "citations_par_genre": {
+  "mot_pour_mot": 105,
+  "forme_seulement": 29,
+  "morceaux_colles": 27,
+  "texte_different": 26,
+  "commentaire_inconnu": 14,
+  "sans_numero_valable": 10
+ }
+}

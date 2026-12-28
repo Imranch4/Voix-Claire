@@ -1,0 +1,75 @@
+table Dates
+	lineageTag: d240d54f-1766-501d-a929-7c8507703ee9
+	dataCategory: Time
+
+	column jour
+		dataType: dateTime
+		isKey
+		formatString: dd/mm/yyyy
+		lineageTag: 1ccda48f-7fe6-5f06-9324-fdb86061e058
+		summarizeBy: none
+		sourceColumn: jour
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column annee
+		dataType: int64
+		formatString: 0
+		lineageTag: 37ce1c11-e690-5d6d-8186-ecc9d9898a5a
+		summarizeBy: none
+		sourceColumn: annee
+
+		annotation SummarizationSetBy = User
+
+	column mois_numero
+		dataType: int64
+		formatString: 0
+		lineageTag: 03ed1936-0afc-5f4f-b66d-461ae2e66599
+		summarizeBy: none
+		sourceColumn: mois_numero
+
+		annotation SummarizationSetBy = User
+
+	column mois
+		dataType: string
+		lineageTag: 8f09ba8f-730d-57b3-bee3-7c93f291cedf
+		summarizeBy: none
+		sourceColumn: mois
+		sortByColumn: mois_numero
+
+		annotation SummarizationSetBy = User
+
+	column debut_mois
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 66992fef-75f6-55ed-87d4-ed520f2feac0
+		summarizeBy: none
+		sourceColumn: debut_mois
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column semaine
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 4404690e-eb9c-5ac0-8cb2-a1476159bf92
+		summarizeBy: none
+		sourceColumn: semaine
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition 'rapport jour' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("127.0.0.1:5434", "voix_claire"),
+				    Lignes = Source{[Schema="rapport",Item="jour"]}[Data]
+				in
+				    Lignes
+
+	annotation PBI_ResultType = Table

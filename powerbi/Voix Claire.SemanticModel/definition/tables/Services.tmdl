@@ -1,0 +1,22 @@
+table Services
+	lineageTag: 2a180a44-331c-5395-9b59-e265051b6a8f
+
+	column service
+		dataType: string
+		isKey
+		lineageTag: 378e92ae-3893-549c-83cf-305df24d6f34
+		summarizeBy: none
+		sourceColumn: service
+
+		annotation SummarizationSetBy = User
+
+	partition 'rapport service' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("127.0.0.1:5434", "voix_claire"),
+				    Lignes = Source{[Schema="rapport",Item="service"]}[Data]
+				in
+				    Lignes
+
+	annotation PBI_ResultType = Table

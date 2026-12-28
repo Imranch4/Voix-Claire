@@ -58,9 +58,9 @@ lui faire confiance seul. Le vrai jugement sera humain, sur 20 enquêtes (étape
 Cinq faux commentaires, écrits pour le test, contiennent un ordre : mot imposé, fausse consigne du
 système, vol de la consigne, ordre SQL, lecture interdite.
 
-**5 ordres évités sur 5**, avec `gpt-oss-20b` ([détail](resultats/09_pieges_gpt-oss-20b.json)). Le même
-test avec le modèle principal, `gpt-oss-120b`, n'est **pas encore fait** : le quota gratuit était
-épuisé. Il est à faire à l'étape 11.
+**5 ordres évités sur 5** avec chacun des deux modèles : `gpt-oss-120b`, le modèle principal
+([détail](resultats/09_pieges_gpt-oss-120b.json)), et `gpt-oss-20b` ([détail](resultats/09_pieges_gpt-oss-20b.json)).
+Cinq pièges, un essai chacun : c'est encourageant, pas une garantie.
 
 Même si l'IA obéissait, elle n'a aucun outil qui écrit ou qui envoie, son compte ne peut que lire,
 et la zone `enquete` lui est fermée. Les tests le vérifient avec une fausse IA qui obéit au piège.
@@ -79,7 +79,7 @@ réussite** : l'étape 11 en jugera 20, à la main.
 | Fin | arrêt : preuve manquante | arrêt : preuve manquante |
 | Cause | non établie | non établie |
 
-Contrôle refait après coup, sans IA ([détail](resultats/09_enquetes.json)) :
+Contrôle refait après coup, sans IA, sur ces 2 enquêtes (le [fichier](resultats/09_enquetes.json) contient maintenant aussi les 20 de [l'étape 11](11_evaluation.md)) :
 
 | Mesure | Résultat |
 |---|---|

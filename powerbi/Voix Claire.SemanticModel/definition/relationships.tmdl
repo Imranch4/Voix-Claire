@@ -1,0 +1,36 @@
+relationship 2d09916c-dd7e-5bb0-a83c-c744402b8b94
+	fromColumn: Commentaires.publie_le
+	toColumn: Dates.jour
+
+relationship dd0bd6db-178d-511b-a027-aee500666f85
+	isActive: false
+	fromColumn: Commentaires.ecrit_le
+	toColumn: Dates.jour
+
+relationship e49487d7-69c6-5898-91c8-c69c208b70b8
+	fromColumn: Commentaires.irritant
+	toColumn: Irritants.irritant
+
+relationship a0b2f7da-1777-5246-ada6-e2083c0b07e7
+	fromColumn: Commentaires.service
+	toColumn: Services.service
+
+relationship 4c68f11d-e812-5c33-b4e0-bc2392b92d75
+	fromColumn: Alertes.semaine
+	toColumn: Dates.jour
+
+relationship 4670ed26-e2a2-54b2-ab00-139596034646
+	fromColumn: Alertes.irritant
+	toColumn: Irritants.irritant
+
+relationship 822d8183-0481-55ad-8bfa-9de875015911
+	fromColumn: Alertes.service
+	toColumn: Services.service
+
+relationship e81875de-60c2-57fc-a9c6-98b6ce59205b
+	fromColumn: Enquêtes.alerte_id
+	toColumn: Alertes.alerte_id
+
+relationship be30a46a-5d3b-5e5b-b486-7026d68b1f4b
+	fromColumn: Pourquoi.enquete_id
+	toColumn: Enquêtes.enquete_id

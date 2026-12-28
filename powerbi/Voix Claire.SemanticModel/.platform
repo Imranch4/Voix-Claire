@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Voix Claire"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "9f2f36a2-b5e8-5705-93e2-7654e66b94c7"
+  }
+}
