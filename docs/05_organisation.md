@@ -30,13 +30,13 @@ une, la cible à atteindre. On sait donc quand elle est vraiment finie.
 Les numéros commencent à 5, car GitHub numérote ensemble les issues et les pull requests
 (les 4 premières étapes ont pris les numéros 1 à 4).
 
-## 3. Les tâches qui demandent une personne
+## 3. Les tâches en dehors du code
 
-| Tâche | Pourquoi une machine ne peut pas la faire |
+| Tâche | Pourquoi |
 |---|---|
-| #18 Classer 200 commentaires à la main (**non fait**, voir [étape 7](07_classement.md)) | c'est la référence qui sert à noter les modèles |
+| #18 Classer 200 commentaires (**non fait**, voir [étape 7](07_classement.md)) | c'est la référence qui sert à noter les modèles |
 | #36 Noter 20 enquêtes | une IA ne doit pas se noter elle-même |
-| #44 Rendre le dépôt public | la décision engage son auteur |
+| #44 Rendre le dépôt public | tout l'historique devient visible |
 
 ## 4. Les habitudes de travail
 

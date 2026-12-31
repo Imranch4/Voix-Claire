@@ -1,6 +1,6 @@
 """Méthode 3 : la consigne donnée à l'IA générative (la même pour Groq et Ollama).
 
-Écrite avant le classement à la main des 200 commentaires, et sans aucun d'eux en exemple.
+Écrite avant le classement des 200 commentaires, et sans aucun d'eux en exemple.
 """
 from irritants import ETIQUETTES, HESITATIONS
 

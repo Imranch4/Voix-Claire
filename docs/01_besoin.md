@@ -32,11 +32,11 @@ dans le README.
 
 | Brique | Cible | Vérification |
 |---|---|---|
-| Masquage | **0** nom, e-mail, téléphone ou numéro de dossier d'usager visible dans les 200 commentaires relus | relecture à la main (étape 7) |
-| Classement | F1 moyen **≥ 0,70**, et meilleur que les mots-clés | 200 commentaires classés à la main (étape 7) |
+| Masquage | **0** nom, e-mail, téléphone ou numéro de dossier d'usager visible dans les 200 commentaires relus | relecture complète (étape 7) |
+| Classement | F1 moyen **≥ 0,70**, et meilleur que les mots-clés | 200 commentaires étiquetés après lecture (étape 7) |
 | Alerte | sonne **au moins 14 jours avant le pic** (médiane), avec **au plus 1 fausse alerte sur 3** | test sur le passé (étape 8) |
 | Preuves de l'agent | **100 %** des citations existent mot pour mot et **100 %** des chiffres sont retrouvés en SQL | contrôle automatique (étape 9) |
-| Qualité des enquêtes | **au moins 80 %** des preuves jugées justes | 20 enquêtes notées à la main (étape 11) |
+| Qualité des enquêtes | **au moins 80 %** des preuves jugées justes | 20 enquêtes notées une par une (étape 11) |
 | Arrêt sans preuve | **5 sur 5** : l'agent s'arrête et dit ce qui manque | 5 cas pièges sans preuve (étape 11) |
 | Mesure d'impact | un effet donné **en fourchette**, avec groupe témoin | étape 10 |
 | Power BI | **15 sur 15** chiffres identiques au SQL | étape 11 |

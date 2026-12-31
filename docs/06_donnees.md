@@ -63,7 +63,7 @@ une IA en ligne *pour les masquer* reviendrait à envoyer des textes non masqué
   minuscules, nom de famille seul. En cherchant ce qui restait, on en a vu quelques-uns.
 - **Un mot peut être masqué à tort** : un numéro de loi, ou une personne connue.
 - Une vraie fuite a été trouvée à l'étape 7 : un prénom rare, absent de la liste, après
-  « mon prénom véritable est ». Une règle a été ajoutée. La relecture à la main des 200
+  « mon prénom véritable est ». Une règle a été ajoutée. La relecture complète des 200
   commentaires, prévue au départ, n'a pas été faite : « 0 donnée personnelle visible » n'est
   donc **pas prouvé**.
 

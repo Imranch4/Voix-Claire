@@ -37,7 +37,7 @@ Source: [experiences shared by users](https://www.data.gouv.fr/datasets/liste-de
 
 - These are **users of public services**, not employees rating their IT. The data stands in for an IT satisfaction survey.
 - People who post a comment **do not represent all users**. Read results as "X% of published comments".
-- One person, the author of the project, judged the evidence, on 15 cases only.
+- The evidence was judged by one person who already knew the project, on 15 cases only.
 - Names, emails, phone numbers and other identifiers are masked before anything is sent to an online AI. Masking is not perfect.
 
 ## Tools

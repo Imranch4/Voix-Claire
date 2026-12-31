@@ -56,7 +56,7 @@ TACHES = [
     # --- 7. Classement (F2) ---
     (7, "Tirer les 200 commentaires et préparer la feuille de classement",
      "150 retenus par le filtre et 50 écartés, avec un tirage reproductible. (F2)", False),
-    (7, "Classer les 200 commentaires à la main",
+    (7, "Classer les 200 commentaires",
      "Relever toute donnée personnelle mal masquée. (F2)", False),
     (7, "Méthode 1 : mots-clés",
      "Règles écrites sans regarder les 200. (F2)", False),

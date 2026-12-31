@@ -1,4 +1,4 @@
-"""Étape 7 : tire au hasard les 200 commentaires à classer à la main.
+"""Étape 7 : tire au hasard les 200 commentaires à classer.
 
     python src/tirer_echantillon.py
 

@@ -68,7 +68,7 @@ et la zone `enquete` lui est fermée. Les tests le vérifient avec une fausse IA
 ## 5. Les résultats
 
 Deux enquêtes avec le modèle principal, `gpt-oss-120b`. **C'est trop peu pour donner un taux de
-réussite** : l'étape 11 en jugera 20, à la main.
+réussite** : l'étape 11 en jugera 20, une par une.
 
 | | INSEE, connexion | ANTAI, site indisponible |
 |---|---|---|
