@@ -5,7 +5,7 @@ Chaque commentaire reçoit une catégorie : un des 10 irritants, « autre numér
 
 ## À lire d'abord : la référence est automatique
 
-Il était prévu qu'une personne classe 200 commentaires à la main. **Cela n'a pas été fait** :
+Il était prévu qu'une personne lise et classe 200 commentaires. **Cela n'a pas été fait** :
 les 200 étiquettes viennent d'un remplissage automatique, sans lecture humaine.
 
 - Les notes ci-dessous mesurent un **accord entre méthodes automatiques**, pas une exactitude.
@@ -17,7 +17,7 @@ les 200 étiquettes viennent d'un remplissage automatique, sans lecture humaine.
 
 | Méthode | Principe | Classe tout ? |
 |---|---|---|
-| Mots-clés | des listes de mots écrites à la main | oui |
+| Mots-clés | des listes de mots fixes | oui |
 | Modèle classique | apprend les mots et groupes de lettres (TF-IDF + régression logistique) | oui, en 2 à 3 minutes |
 | IA générative | `gpt-oss-120b` chez Groq, offre gratuite, textes masqués | non : environ 85 jours avec 100 appels par jour |
 

@@ -1,6 +1,6 @@
 """Méthode 1 : classer avec des mots-clés.
 
-Règles écrites avant le classement à la main des 200 commentaires. On lit les règles de
+Règles écrites avant le classement des 200 commentaires. On lit les règles de
 haut en bas : la première qui correspond gagne. L'ordre suit « Quand on hésite » du
 cahier des charges. Un commentaire sans aucune règle est « hors numérique ».
 """

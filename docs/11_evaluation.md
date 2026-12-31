@@ -32,7 +32,7 @@
 - La question posée était : « la preuve montre-t-elle ce que dit la réponse ? », et non « la cause est-elle vraie ? ».
 - Le programme et le relecteur avaient déjà refusé les réponses mal prouvées. La note porte sur
   **ce qui reste après ce tri**, pas sur tout ce que l'IA écrit.
-- Une seule personne a jugé, et c'est l'auteur du projet. Les avis ont été notés sur papier, puis
+- Une seule personne a jugé, et elle connaissait déjà le projet. Les avis ont été notés sur papier, puis
   saisis dans la page. Le champ « secondes » du [fichier de notes](resultats/11_notes.json) est donc
   le temps entre deux clics, **pas le temps de lecture**.
 - 15 cas, c'est peu : même avec 15 sur 15, le vrai taux peut descendre vers 78 % (intervalle à 95 %).

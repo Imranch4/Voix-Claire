@@ -1,4 +1,4 @@
-"""Étape 7 : la page pour classer les 200 commentaires à la main.
+"""Étape 7 : la page pour classer les 200 commentaires.
 
     python src/etiqueter.py
 
