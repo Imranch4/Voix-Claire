@@ -123,18 +123,6 @@ prouvés, ou sur une preuve manquante, la fiche dit « Cause non établie ».
 Chaque appel est tracé : question, réponse, durée, jetons. Les textes sont déjà masqués, et un
 dernier filtre bloque un e-mail, un téléphone ou un IBAN oublié. Sans clés, l'agent marche pareil.
 
-## 8. Les limites
-
-- **« 100 % des citations existent » vient du tri du programme**, pas d'une IA parfaite. Aux essais,
-  avant le tri, 52 citations sur 61 étaient exactes.
-- Une citation vraie peut être mal choisie. Le relecteur en arrête une partie, pas toutes.
-- Des commentaires disent ce que l'usager voit, pas ce qui se passe dans le serveur. L'agent
-  s'arrête donc souvent avant la cause technique. **C'est voulu.**
-- Le quota gratuit (100 appels par jour) limite le nombre d'enquêtes.
-- La liste des mots techniques est courte : un autre mot peut passer.
-- Avec Ollama (sur le PC), le relecteur est le même modèle que l'enquêteur : son avis vaut moins.
-  Je n'ai pas encore lancé d'enquête complète avec Ollama.
-
 ## Refaire
 
 ```

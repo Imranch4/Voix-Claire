@@ -87,16 +87,6 @@ Le calcul marche ; ce sont les données publiques qui sont trop maigres. En entr
    devient un vrai témoin ;
 3. la date et le périmètre exacts de chaque vague.
 
-## 7. Les limites
-
-- Peu de commentaires : environ 2 par semaine pour la CAF.
-- Trois petits témoins seulement pour la CAF. Mon critère de tendance a refusé la plupart des grands
-  services, à cause de ce pic d'été.
-- Les fausses dates se chevauchent : elles ne sont pas 13 essais indépendants.
-- L'irritant « connexion » est attribué par un modèle qui se trompe parfois (étape 7).
-- Un commentaire publié n'est pas un usager. Ces chiffres ne disent rien de l'utilité du code pour la
-  sécurité.
-
 ## Refaire
 
 ```
