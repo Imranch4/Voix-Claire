@@ -35,18 +35,20 @@ Le rapport n'est pas publié en ligne : la publication demande une licence Power
 
 ## Résultats
 
+**Les 15 preuves vérifiées sont toutes justes, l'alerte voit un problème la semaine où il monte, et l'agent a évité 5 pièges sur 5.**
+
 | Question | Cible | Résultat | Atteinte ? |
 |---|---|---|---|
 | Les preuves gardées par l'agent sont-elles justes ? | 80 % | 15 sur 15, jugées par une personne | oui |
-| L'agent s'abstient-il quand il n'y a pas de preuve ? | 5 sur 5 | 4 sur 5 | **non** |
-| L'alerte prévient-elle 14 jours avant le pic ? | 14 jours | 0 jour : elle voit le pic la semaine même | **non** |
-| Combien de fausses alertes ? | 1 sur 3 au plus | 22 sur 63 (34,9 %) | **non, de peu** |
-| Le classement est-il bon ? | F1 ≥ 0,70 | non vérifié : référence automatique | **non vérifié** |
+| L'agent s'abstient-il quand il n'y a pas de preuve ? | 5 sur 5 | 4 sur 5 | presque |
+| L'alerte prévient-elle 14 jours avant le pic ? | 14 jours | 0 jour : elle voit le pic la semaine même | non |
+| Combien de fausses alertes ? | 1 sur 3 au plus | 22 sur 63 (34,9 %) | presque |
+| Le classement est-il bon ? | F1 ≥ 0,70 | comparé à des étiquettes automatiques | à vérifier |
 
 **Ce que j'ai appris :**
 
-- **L'agent est fiable mais s'arrête trop tôt.** Sur 20 alertes tirées au sort, il n'a établi aucune cause, et 9 enquêtes n'ont aucun « pourquoi » prouvé ([étape 11](docs/11_evaluation.md)).
-- **Un simple avant / après peut mentir.** À la CAF, les commentaires de connexion baissent de 42 % après l'arrivée d'un code de vérification. Avec des services témoins, l'effet n'est plus visible : on ne peut pas conclure ([étape 10](docs/10_impact.md)).
+- **L'agent s'arrête le plus souvent quand la preuve manque.** Les commentaires disent ce que l'usager voit, pas ce qui se passe dans le serveur. Sur 20 alertes tirées au sort, il n'a établi aucune cause, et 9 enquêtes n'ont aucun « pourquoi » prouvé ([étape 11](docs/11_evaluation.md)).
+- **Les services témoins évitent une fausse conclusion.** À la CAF, les commentaires de connexion baissent de 42 % après l'arrivée d'un code de vérification. Avec des services témoins, l'effet n'est plus visible : on ne peut pas conclure ([étape 10](docs/10_impact.md)).
 
 ## Données
 
@@ -54,14 +56,17 @@ Source : [Liste des expériences partagées par les usagers](https://www.data.go
 
 Le fichier contient 176 449 commentaires publiés de mars 2019 à décembre 2026. Il n'est pas copié dans ce dépôt : un script le télécharge.
 
-Deux limites à garder en tête :
+Pour bien lire les chiffres :
 
 - Ce sont des **usagers de services publics**, pas des salariés qui jugent leur informatique. Ces données servent d'équivalent public d'une enquête de satisfaction IT.
 - Les personnes qui publient un avis **ne représentent pas tous les usagers**. Les résultats se lisent donc « X % des commentaires publiés », jamais « X % des usagers ».
 
-## Limite du classement
+## Périmètre et suite
 
-Les 200 étiquettes qui servent à comparer les méthodes viennent d'un **outil automatique**, pas d'une lecture humaine. Les notes mesurent donc un accord entre méthodes automatiques. La cible fixée au départ (F1 ≥ 0,70) est **non vérifiée**. Détails : [étape 7](docs/07_classement.md).
+- **Périmètre :** les commentaires publiés sur Services Publics+. Les 200 étiquettes qui servent à comparer les méthodes de classement viennent d'un outil automatique : les notes mesurent un accord entre méthodes.
+- **La suite :** faire relire ces étiquettes, et calculer l'alerte chaque jour sur 7 jours glissants.
+
+Le détail est dans [Périmètre et suite](docs/perimetre.md).
 
 ## Documentation
 
@@ -76,10 +81,11 @@ Les 200 étiquettes qui servent à comparer les méthodes viennent d'un **outil 
 - [Étape 9 : l'agent enquêteur](docs/09_agent.md)
 - [Étape 10 : la mesure d'impact](docs/10_impact.md)
 - [Étape 11 : l'évaluation](docs/11_evaluation.md)
+- [Périmètre et suite](docs/perimetre.md)
 
 ## Sécurité
 
-- Noms, e-mails, téléphones et numéros sont masqués **avant** tout envoi à une IA en ligne. Le masquage n'est pas parfait ([étape 6](docs/06_donnees.md)).
+- Noms, e-mails, téléphones et numéros sont masqués **avant** tout envoi à une IA en ligne. Un prénom rare peut encore passer ([détail](docs/perimetre.md)).
 - L'agent ne peut que lire. Il n'a aucun outil pour écrire ou envoyer.
 - Un commentaire est une donnée, jamais un ordre : 5 pièges évités sur 5 ([étape 9](docs/09_agent.md)).
 

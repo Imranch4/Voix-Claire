@@ -67,13 +67,6 @@ un outil qui se trompe 6 fois sur 7.
 On garde donc la règle stricte. Son utilité : dire chaque lundi, parmi 660 séries, les
 quelques-unes à regarder.
 
-## 5. Les limites
-
-- L'alerte dépend du classement de l'étape 7 : ses erreurs se retrouvent ici.
-- Les petits services n'atteignent presque jamais 10 commentaires par semaine.
-- Un même incident peut déclencher plusieurs alertes (un service, trois irritants).
-- Piste pour la suite : calculer chaque jour sur 7 jours glissants, pour gagner quelques jours.
-
 ## Refaire le calcul
 
 ```

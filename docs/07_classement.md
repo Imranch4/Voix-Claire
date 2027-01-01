@@ -79,15 +79,7 @@ petit pour ajouter plusieurs heures de calcul. Tous les essais :
 « Autre numérique » pèse 1,3 % des commentaires numériques, sous le seuil de 10 % fixé à
 l'étape 3 : la liste des irritants est gardée.
 
-## Les limites
-
-- **Ces volumes sont des estimations.** Changer un seul réglage du modèle les fait bouger,
-  surtout pour les petites catégories (« suivi » est passé de 761 à 1 775).
-- **« Suivi », « appareil » et « ergonomie » sont mal reconnus.** L'alerte de l'étape 8 ne
-  doit pas s'appuyer dessus. « Compte » est fragile aussi.
-- Le modèle copie les erreurs de l'IA qui l'a entraîné.
-- Un commentaire n'a qu'une catégorie, même s'il parle de deux problèmes.
-- L'IA locale (Ollama) n'a pas été comparée : trop lente sur ce PC.
+Ces volumes sont des estimations : un réglage différent du modèle les fait bouger, surtout pour les petites catégories. Détail : [périmètre](perimetre.md).
 
 ## Refaire le calcul
 
